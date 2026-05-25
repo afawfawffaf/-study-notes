@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Godot 学习笔记</title>
+<script>/**
+ * marked v18.0.4 - a markdown parser
+ * Copyright (c) 2018-2026, MarkedJS. (MIT License)
+ * Copyright (c) 2011-2018, Christopher Jeffrey. (MIT License)
+ * https://github.com/markedjs/marked
+ */
+(function(g,f){if(typeof exports=="object"&&typeof module<"u"){module.exports=f()}else if("function"==typeof define&&define.amd){define("marked",f)}else{g["marked"]=f()}}(typeof globalThis<"u"?globalThis:typeof self<"u"?self:this,function(){var exports={};var __exports=exports;var module={exports};"use strict";var N=Object.defineProperty;var Oe=Object.getOwnPropertyDescriptor;var we=Object.getOwnPropertyNames;var ye=Object.prototype.hasOwnProperty;var Pe=(l,e)=>{for(var t in e)N(l,t,{get:e[t],enumerable:!0})},Se=(l,e,t,n)=>{if(e&&typeof e=="object"||typeof e=="function")for(let s of we(e))!ye.call(l,s)&&s!==t&&N(l,s,{get:()=>e[s],enumerable:!(n=Oe(e,s))||n.enumerable});return l};var $e=l=>Se(N({},"__esModule",{value:!0}),l);var Rt={};Pe(Rt,{Hooks:()=>P,Lexer:()=>x,Marked:()=>C,Parser:()=>b,Renderer:()=>y,TextRenderer:()=>S,Tokenizer:()=>w,defaults:()=>T,getDefaults:()=>_,lexer:()=>bt,marked:()=>g,options:()=>ht,parse:()=>mt,parseInline:()=>ft,parser:()=>xt,setOptions:()=>kt,use:()=>dt,walkTokens:()=>gt});module.exports=$e(Rt);function _(){return{async:!1,breaks:!1,extensions:null,gfm:!0,hooks:null,pedantic:!1,renderer:null,silent:!1,tokenizer:null,walkTokens:null}}var T=_();function Q(l){T=l}var z={exec:()=>null};function E(l){let e=[];return t=>{let n=Math.max(0,Math.min(3,t-1)),s=e[n];return s||(s=l(n),e[n]=s),s}}function d(l,e=""){let t=typeof l=="string"?l:l.source,n={replace:(s,r)=>{let i=typeof r=="string"?r:r.source;return i=i.replace(m.caret,"$1"),t=t.replace(s,i),n},getRegex:()=>new RegExp(t,e)};return n}var Le=((l="")=>{try{return!!new RegExp("(?<=1)(?<!1)"+l)}catch{return!1}})(),m={codeRemoveIndent:/^(?: {1,4}| {0,3}\t)/gm,outputLinkReplace:/\\([\[\]])/g,indentCodeCompensation:/^(\s+)(?:```)/,beginningSpace:/^\s+/,endingHash:/#$/,startingSpaceChar:/^ /,endingSpaceChar:/ $/,nonSpaceChar:/[^ ]/,newLineCharGlobal:/\n/g,tabCharGlobal:/\t/g,multipleSpaceGlobal:/\s+/g,blankLine:/^[ \t]*$/,doubleBlankLine:/\n[ \t]*\n[ \t]*$/,blockquoteStart:/^ {0,3}>/,blockquoteSetextReplace:/\n {0,3}((?:=+|-+) *)(?=\n|$)/g,blockquoteSetextReplace2:/^ {0,3}>[ \t]?/gm,listReplaceNesting:/^ {1,4}(?=( {4})*[^ ])/g,listIsTask:/^\[[ xX]\] +\S/,listReplaceTask:/^\[[ xX]\] +/,listTaskCheckbox:/\[[ xX]\]/,anyLine:/\n.*\n/,hrefBrackets:/^<(.*)>$/,tableDelimiter:/[:|]/,tableAlignChars:/^\||\| *$/gm,tableRowBlankLine:/\n[ \t]*$/,tableAlignRight:/^ *-+: *$/,tableAlignCenter:/^ *:-+: *$/,tableAlignLeft:/^ *:-+ *$/,startATag:/^<a /i,endATag:/^<\/a>/i,startPreScriptTag:/^<(pre|code|kbd|script)(\s|>)/i,endPreScriptTag:/^<\/(pre|code|kbd|script)(\s|>)/i,startAngleBracket:/^</,endAngleBracket:/>$/,pedanticHrefTitle:/^([^'"]*[^\s])\s+(['"])(.*)\2/,unicodeAlphaNumeric:/[\p{L}\p{N}]/u,escapeTest:/[&<>"']/,escapeReplace:/[&<>"']/g,escapeTestNoEncode:/[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/,escapeReplaceNoEncode:/[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/g,caret:/(^|[^\[])\^/g,percentDecode:/%25/g,findPipe:/\|/g,splitPipe:/ \|/,slashPipe:/\\\|/g,carriageReturn:/\r\n|\r/g,spaceLine:/^ +$/gm,notSpaceStart:/^\S*/,endingNewline:/\n$/,listItemRegex:l=>new RegExp(`^( {0,3}${l})((?:[	 ][^\\n]*)?(?:\\n|$))`),nextBulletRegex:E(l=>new RegExp(`^ {0,${l}}(?:[*+-]|\\d{1,9}[.)])((?:[ 	][^\\n]*)?(?:\\n|$))`)),hrRegex:E(l=>new RegExp(`^ {0,${l}}((?:- *){3,}|(?:_ *){3,}|(?:\\* *){3,})(?:\\n+|$)`)),fencesBeginRegex:E(l=>new RegExp(`^ {0,${l}}(?:\`\`\`|~~~)`)),headingBeginRegex:E(l=>new RegExp(`^ {0,${l}}#`)),htmlBeginRegex:E(l=>new RegExp(`^ {0,${l}}<(?:[a-z].*>|!--)`,"i")),blockquoteBeginRegex:E(l=>new RegExp(`^ {0,${l}}>`))},_e=/^(?:[ \t]*(?:\n|$))+/,ze=/^((?: {4}| {0,3}\t)[^\n]+(?:\n(?:[ \t]*(?:\n|$))*)?)+/,Me=/^ {0,3}(`{3,}(?=[^`\n]*(?:\n|$))|~{3,})([^\n]*)(?:\n|$)(?:|([\s\S]*?)(?:\n|$))(?: {0,3}\1[~`]* *(?=\n|$)|$)/,D=/^ {0,3}((?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/,Ee=/^ {0,3}(#{1,6})(?=\s|$)(.*)(?:\n+|$)/,F=/ {0,3}(?:[*+-]|\d{1,9}[.)])/,ae=/^(?!bull |blockCode|fences|blockquote|heading|html|table)((?:.|\n(?!\s*?\n|bull |blockCode|fences|blockquote|heading|html|table))+?)\n {0,3}(=+|-+) *(?:\n+|$)/,le=d(ae).replace(/bull/g,F).replace(/blockCode/g,/(?: {4}| {0,3}\t)/).replace(/fences/g,/ {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g,/ {0,3}>/).replace(/heading/g,/ {0,3}#{1,6}/).replace(/html/g,/ {0,3}<[^\n>]+>\n/).replace(/\|table/g,"").getRegex(),Ie=d(ae).replace(/bull/g,F).replace(/blockCode/g,/(?: {4}| {0,3}\t)/).replace(/fences/g,/ {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g,/ {0,3}>/).replace(/heading/g,/ {0,3}#{1,6}/).replace(/html/g,/ {0,3}<[^\n>]+>\n/).replace(/table/g,/ {0,3}\|?(?:[:\- ]*\|)+[\:\- ]*\n/).getRegex(),U=/^([^\n]+(?:\n(?!hr|heading|lheading|blockquote|fences|list|html|table| +\n)[^\n]+)*)/,Ae=/^[^\n]+/,K=/(?!\s*\])(?:\\[\s\S]|[^\[\]\\])+/,Ce=d(/^ {0,3}\[(label)\]: *(?:\n[ \t]*)?([^<\s][^\s]*|<.*?>)(?:(?: +(?:\n[ \t]*)?| *\n[ \t]*)(title))? *(?:\n+|$)/).replace("label",K).replace("title",/(?:"(?:\\"?|[^"\\])*"|'[^'\n]*(?:\n[^'\n]+)*\n?'|\([^()]*\))/).getRegex(),Be=d(/^(bull)([ \t][^\n]+?)?(?:\n|$)/).replace(/bull/g,F).getRegex(),H="address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|meta|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul",W=/<!--(?:-?>|[\s\S]*?(?:-->|$))/,De=d("^ {0,3}(?:<(script|pre|style|textarea)[\\s>][\\s\\S]*?(?:</\\1>[^\\n]*\\n+|$)|comment[^\\n]*(\\n+|$)|<\\?[\\s\\S]*?(?:\\?>\\n*|$)|<![A-Z][\\s\\S]*?(?:>\\n*|$)|<!\\[CDATA\\[[\\s\\S]*?(?:\\]\\]>\\n*|$)|</?(tag)(?: +|\\n|/?>)[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|<(?!script|pre|style|textarea)([a-z][\\w-]*)(?:attribute)*? */?>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|</(?!script|pre|style|textarea)[a-z][\\w-]*\\s*>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$))","i").replace("comment",W).replace("tag",H).replace("attribute",/ +[a-zA-Z:_][\w.:-]*(?: *= *"[^"\n]*"| *= *'[^'\n]*'| *= *[^\s"'=<>`]+)?/).getRegex(),ue=d(U).replace("hr",D).replace("heading"," {0,3}#{1,6}(?:\\s|$)").replace("|lheading","").replace("|table","").replace("blockquote"," {0,3}>").replace("fences"," {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list"," {0,3}(?:[*+-]|1[.)])[ \\t]").replace("html","</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag",H).getRegex(),qe=d(/^( {0,3}> ?(paragraph|[^\n]*)(?:\n|$))+/).replace("paragraph",ue).getRegex(),X={blockquote:qe,code:ze,def:Ce,fences:Me,heading:Ee,hr:D,html:De,lheading:le,list:Be,newline:_e,paragraph:ue,table:z,text:Ae},ie=d("^ *([^\\n ].*)\\n {0,3}((?:\\| *)?:?-+:? *(?:\\| *:?-+:? *)*(?:\\| *)?)(?:\\n((?:(?! *\\n|hr|heading|blockquote|code|fences|list|html).*(?:\\n|$))*)\\n*|$)").replace("hr",D).replace("heading"," {0,3}#{1,6}(?:\\s|$)").replace("blockquote"," {0,3}>").replace("code","(?: {4}| {0,3}	)[^\\n]").replace("fences"," {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list"," {0,3}(?:[*+-]|1[.)])[ \\t]").replace("html","</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag",H).getRegex(),ve={...X,lheading:Ie,table:ie,paragraph:d(U).replace("hr",D).replace("heading"," {0,3}#{1,6}(?:\\s|$)").replace("|lheading","").replace("table",ie).replace("blockquote"," {0,3}>").replace("fences"," {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list"," {0,3}(?:[*+-]|1[.)])[ \\t]").replace("html","</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag",H).getRegex()},He={...X,html:d(`^ *(?:comment *(?:\\n|\\s*$)|<(tag)[\\s\\S]+?</\\1> *(?:\\n{2,}|\\s*$)|<tag(?:"[^"]*"|'[^']*'|\\s[^'"/>\\s]*)*?/?> *(?:\\n{2,}|\\s*$))`).replace("comment",W).replace(/tag/g,"(?!(?:a|em|strong|small|s|cite|q|dfn|abbr|data|time|code|var|samp|kbd|sub|sup|i|b|u|mark|ruby|rt|rp|bdi|bdo|span|br|wbr|ins|del|img)\\b)\\w+(?!:|[^\\w\\s@]*@)\\b").getRegex(),def:/^ *\[([^\]]+)\]: *<?([^\s>]+)>?(?: +(["(][^\n]+[")]))? *(?:\n+|$)/,heading:/^(#{1,6})(.*)(?:\n+|$)/,fences:z,lheading:/^(.+?)\n {0,3}(=+|-+) *(?:\n+|$)/,paragraph:d(U).replace("hr",D).replace("heading",` *#{1,6} *[^\n]`).replace("lheading",le).replace("|table","").replace("blockquote"," {0,3}>").replace("|fences","").replace("|list","").replace("|html","").replace("|tag","").getRegex()},Ze=/^\\([!"#$%&'()*+,\-./:;<=>?@\[\]\\^_`{|}~])/,Ge=/^(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/,pe=/^( {2,}|\\)\n(?!\s*$)/,Ne=/^(`+|[^`])(?:(?= {2,}\n)|[\s\S]*?(?:(?=[\\<!\[`*_]|\b_|$)|[^ ](?= {2,}\n)))/,I=/[\p{P}\p{S}]/u,Z=/[\s\p{P}\p{S}]/u,J=/[^\s\p{P}\p{S}]/u,Qe=d(/^((?![*_])punctSpace)/,"u").replace(/punctSpace/g,Z).getRegex(),ce=/(?!~)[\p{P}\p{S}]/u,je=/(?!~)[\s\p{P}\p{S}]/u,Fe=/(?:[^\s\p{P}\p{S}]|~)/u,Ue=d(/link|precode-code|html/,"g").replace("link",/\[(?:[^\[\]`]|(?<a>`+)[^`]+\k<a>(?!`))*?\]\((?:\\[\s\S]|[^\\\(\)]|\((?:\\[\s\S]|[^\\\(\)])*\))*\)/).replace("precode-",Le?"(?<!`)()":"(^^|[^`])").replace("code",/(?<b>`+)[^`]+\k<b>(?!`)/).replace("html",/<(?! )[^<>]*?>/).getRegex(),he=/^(?:\*+(?:((?!\*)punct)|([^\s*]))?)|^_+(?:((?!_)punct)|([^\s_]))?/,Ke=d(he,"u").replace(/punct/g,I).getRegex(),We=d(he,"u").replace(/punct/g,ce).getRegex(),ke="^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)punctSpace(\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|notPunctSpace(\\*+)(?=notPunctSpace)",Xe=d(ke,"gu").replace(/notPunctSpace/g,J).replace(/punctSpace/g,Z).replace(/punct/g,I).getRegex(),Je=d(ke,"gu").replace(/notPunctSpace/g,Fe).replace(/punctSpace/g,je).replace(/punct/g,ce).getRegex(),Ve=d("^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)punctSpace(_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)","gu").replace(/notPunctSpace/g,J).replace(/punctSpace/g,Z).replace(/punct/g,I).getRegex(),Ye=d(/^~~?(?:((?!~)punct)|[^\s~])/,"u").replace(/punct/g,I).getRegex(),et="^[^~]+(?=[^~])|(?!~)punct(~~?)(?=[\\s]|$)|notPunctSpace(~~?)(?!~)(?=punctSpace|$)|(?!~)punctSpace(~~?)(?=notPunctSpace)|[\\s](~~?)(?!~)(?=punct)|(?!~)punct(~~?)(?!~)(?=punct)|notPunctSpace(~~?)(?=notPunctSpace)",tt=d(et,"gu").replace(/notPunctSpace/g,J).replace(/punctSpace/g,Z).replace(/punct/g,I).getRegex(),nt=d(/\\(punct)/,"gu").replace(/punct/g,I).getRegex(),rt=d(/^<(scheme:[^\s\x00-\x1f<>]*|email)>/).replace("scheme",/[a-zA-Z][a-zA-Z0-9+.-]{1,31}/).replace("email",/[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])/).getRegex(),st=d(W).replace("(?:-->|$)","-->").getRegex(),it=d("^comment|^</[a-zA-Z][\\w:-]*\\s*>|^<[a-zA-Z][\\w-]*(?:attribute)*?\\s*/?>|^<\\?[\\s\\S]*?\\?>|^<![a-zA-Z]+\\s[\\s\\S]*?>|^<!\\[CDATA\\[[\\s\\S]*?\\]\\]>").replace("comment",st).replace("attribute",/\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*"[^"]*"|\s*=\s*'[^']*'|\s*=\s*[^\s"'=<>`]+)?/).getRegex(),v=/(?:\[(?:\\[\s\S]|[^\[\]\\])*\]|\\[\s\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\])|[^\[\]\\`])*?/,ot=d(/^!?\[(label)\]\(\s*(href)(?:(?:[ \t]+(?:\n[ \t]*)?|\n[ \t]*)(title))?\s*\)/).replace("label",v).replace("href",/<(?:\\.|[^\n<>\\])+>|[^ \t\n\x00-\x1f]*/).replace("title",/"(?:\\"?|[^"\\])*"|'(?:\\'?|[^'\\])*'|\((?:\\\)?|[^)\\])*\)/).getRegex(),de=d(/^!?\[(label)\]\[(ref)\]/).replace("label",v).replace("ref",K).getRegex(),ge=d(/^!?\[(ref)\](?:\[\])?/).replace("ref",K).getRegex(),at=d("reflink|nolink(?!\\()","g").replace("reflink",de).replace("nolink",ge).getRegex(),oe=/[hH][tT][tT][pP][sS]?|[fF][tT][pP]/,V={_backpedal:z,anyPunctuation:nt,autolink:rt,blockSkip:Ue,br:pe,code:Ge,del:z,delLDelim:z,delRDelim:z,emStrongLDelim:Ke,emStrongRDelimAst:Xe,emStrongRDelimUnd:Ve,escape:Ze,link:ot,nolink:ge,punctuation:Qe,reflink:de,reflinkSearch:at,tag:it,text:Ne,url:z},lt={...V,link:d(/^!?\[(label)\]\((.*?)\)/).replace("label",v).getRegex(),reflink:d(/^!?\[(label)\]\s*\[([^\]]*)\]/).replace("label",v).getRegex()},j={...V,emStrongRDelimAst:Je,emStrongLDelim:We,delLDelim:Ye,delRDelim:tt,url:d(/^((?:protocol):\/\/|www\.)(?:[a-zA-Z0-9\-]+\.?)+[^\s<]*|^email/).replace("protocol",oe).replace("email",/[A-Za-z0-9._+-]+(@)[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![-_])/).getRegex(),_backpedal:/(?:[^?!.,:;*_'"~()&]+|\([^)]*\)|&(?![a-zA-Z0-9]+;$)|[?!.,:;*_'"~)]+(?!$))+/,del:/^(~~?)(?=[^\s~])((?:\\[\s\S]|[^\\])*?(?:\\[\s\S]|[^\s~\\]))\1(?=[^~]|$)/,text:d(/^([`~]+|[^`~])(?:(?= {2,}\n)|(?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)|[\s\S]*?(?:(?=[\\<!\[`*~_]|\b_|protocol:\/\/|www\.|$)|[^ ](?= {2,}\n)|[^a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-](?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)))/).replace("protocol",oe).getRegex()},ut={...j,br:d(pe).replace("{2,}","*").getRegex(),text:d(j.text).replace("\\b_","\\b_| {2,}\\n").replace(/\{2,\}/g,"*").getRegex()},q={normal:X,gfm:ve,pedantic:He},A={normal:V,gfm:j,breaks:ut,pedantic:lt};var pt={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"},fe=l=>pt[l];function O(l,e){if(e){if(m.escapeTest.test(l))return l.replace(m.escapeReplace,fe)}else if(m.escapeTestNoEncode.test(l))return l.replace(m.escapeReplaceNoEncode,fe);return l}function Y(l){try{l=encodeURI(l).replace(m.percentDecode,"%")}catch{return null}return l}function ee(l,e){let t=l.replace(m.findPipe,(r,i,o)=>{let u=!1,a=i;for(;--a>=0&&o[a]==="\\";)u=!u;return u?"|":" |"}),n=t.split(m.splitPipe),s=0;if(n[0].trim()||n.shift(),n.length>0&&!n.at(-1)?.trim()&&n.pop(),e)if(n.length>e)n.splice(e);else for(;n.length<e;)n.push("");for(;s<n.length;s++)n[s]=n[s].trim().replace(m.slashPipe,"|");return n}function L(l,e,t){let n=l.length;if(n===0)return"";let s=0;for(;s<n;){let r=l.charAt(n-s-1);if(r===e&&!t)s++;else if(r!==e&&t)s++;else break}return l.slice(0,n-s)}function te(l){let e=l.split("\n"),t=e.length-1;for(;t>=0&&m.blankLine.test(e[t]);)t--;return e.length-t<=2?l:e.slice(0,t+1).join("\n")}function me(l,e){if(l.indexOf(e[1])===-1)return-1;let t=0;for(let n=0;n<l.length;n++)if(l[n]==="\\")n++;else if(l[n]===e[0])t++;else if(l[n]===e[1]&&(t--,t<0))return n;return t>0?-2:-1}function xe(l,e=0){let t=e,n="";for(let s of l)if(s==="\t"){let r=4-t%4;n+=" ".repeat(r),t+=r}else n+=s,t++;return n}function be(l,e,t,n,s){let r=e.href,i=e.title||null,o=l[1].replace(s.other.outputLinkReplace,"$1");n.state.inLink=!0;let u={type:l[0].charAt(0)==="!"?"image":"link",raw:t,href:r,title:i,text:o,tokens:n.inlineTokens(o)};return n.state.inLink=!1,u}function ct(l,e,t){let n=l.match(t.other.indentCodeCompensation);if(n===null)return e;let s=n[1];return e.split("\n").map(r=>{let i=r.match(t.other.beginningSpace);if(i===null)return r;let[o]=i;return o.length>=s.length?r.slice(s.length):r}).join("\n")}var w=class{tokens;options;rules;lexer;constructor(e){this.options=e||T}space(e){let t=this.rules.block.newline.exec(e);if(t&&t[0].length>0)return{type:"space",raw:t[0]}}code(e){let t=this.rules.block.code.exec(e);if(t){let n=this.options.pedantic?t[0]:te(t[0]),s=n.replace(this.rules.other.codeRemoveIndent,"");return{type:"code",raw:n,codeBlockStyle:"indented",text:s}}}fences(e){let t=this.rules.block.fences.exec(e);if(t){let n=t[0],s=ct(n,t[3]||"",this.rules);return{type:"code",raw:n,lang:t[2]?t[2].trim().replace(this.rules.inline.anyPunctuation,"$1"):t[2],text:s}}}heading(e){let t=this.rules.block.heading.exec(e);if(t){let n=t[2].trim();if(this.rules.other.endingHash.test(n)){let s=L(n,"#");(this.options.pedantic||!s||this.rules.other.endingSpaceChar.test(s))&&(n=s.trim())}return{type:"heading",raw:L(t[0],"\n"),depth:t[1].length,text:n,tokens:this.lexer.inline(n)}}}hr(e){let t=this.rules.block.hr.exec(e);if(t)return{type:"hr",raw:L(t[0],"\n")}}blockquote(e){let t=this.rules.block.blockquote.exec(e);if(t){let n=L(t[0],"\n").split("\n"),s="",r="",i=[];for(;n.length>0;){let o=!1,u=[],a;for(a=0;a<n.length;a++)if(this.rules.other.blockquoteStart.test(n[a]))u.push(n[a]),o=!0;else if(!o)u.push(n[a]);else break;n=n.slice(a);let c=u.join("\n"),p=c.replace(this.rules.other.blockquoteSetextReplace,"\n    $1").replace(this.rules.other.blockquoteSetextReplace2,"");s=s?`${s}\n${c}`:c,r=r?`${r}\n${p}`:p;let k=this.lexer.state.top;if(this.lexer.state.top=!0,this.lexer.blockTokens(p,i,!0),this.lexer.state.top=k,n.length===0)break;let h=i.at(-1);if(h?.type==="code")break;if(h?.type==="blockquote"){let R=h,f=R.raw+"\n"+n.join("\n"),$=this.blockquote(f);i[i.length-1]=$,s=s.substring(0,s.length-R.raw.length)+$.raw,r=r.substring(0,r.length-R.text.length)+$.text;break}else if(h?.type==="list"){let R=h,f=R.raw+"\n"+n.join("\n"),$=this.list(f);i[i.length-1]=$,s=s.substring(0,s.length-h.raw.length)+$.raw,r=r.substring(0,r.length-R.raw.length)+$.raw,n=f.substring(i.at(-1).raw.length).split("\n");continue}}return{type:"blockquote",raw:s,tokens:i,text:r}}}list(e){let t=this.rules.block.list.exec(e);if(t){let n=t[1].trim(),s=n.length>1,r={type:"list",raw:"",ordered:s,start:s?+n.slice(0,-1):"",loose:!1,items:[]};n=s?`\\d{1,9}\\${n.slice(-1)}`:`\\${n}`,this.options.pedantic&&(n=s?n:"[*+-]");let i=this.rules.other.listItemRegex(n),o=!1;for(;e;){let a=!1,c="",p="";if(!(t=i.exec(e))||this.rules.block.hr.test(e))break;c=t[0],e=e.substring(c.length);let k=xe(t[2].split("\n",1)[0],t[1].length),h=e.split("\n",1)[0],R=!k.trim(),f=0;if(this.options.pedantic?(f=2,p=k.trimStart()):R?f=t[1].length+1:(f=k.search(this.rules.other.nonSpaceChar),f=f>4?1:f,p=k.slice(f),f+=t[1].length),R&&this.rules.other.blankLine.test(h)&&(c+=h+"\n",e=e.substring(h.length+1),a=!0),!a){let $=this.rules.other.nextBulletRegex(f),ne=this.rules.other.hrRegex(f),re=this.rules.other.fencesBeginRegex(f),se=this.rules.other.headingBeginRegex(f),Re=this.rules.other.htmlBeginRegex(f),Te=this.rules.other.blockquoteBeginRegex(f);for(;e;){let G=e.split("\n",1)[0],B;if(h=G,this.options.pedantic?(h=h.replace(this.rules.other.listReplaceNesting,"  "),B=h):B=h.replace(this.rules.other.tabCharGlobal,"    "),re.test(h)||se.test(h)||Re.test(h)||Te.test(h)||$.test(h)||ne.test(h))break;if(B.search(this.rules.other.nonSpaceChar)>=f||!h.trim())p+=`\n`+B.slice(f);else{if(R||k.replace(this.rules.other.tabCharGlobal,"    ").search(this.rules.other.nonSpaceChar)>=4||re.test(k)||se.test(k)||ne.test(k))break;p+=`\n`+h}R=!h.trim(),c+=G+"\n",e=e.substring(G.length+1),k=B.slice(f)}}r.loose||(o?r.loose=!0:this.rules.other.doubleBlankLine.test(c)&&(o=!0)),r.items.push({type:"list_item",raw:c,task:!!this.options.gfm&&this.rules.other.listIsTask.test(p),loose:!1,text:p,tokens:[]}),r.raw+=c}let u=r.items.at(-1);if(u)u.raw=u.raw.trimEnd(),u.text=u.text.trimEnd();else return;r.raw=r.raw.trimEnd();for(let a of r.items){this.lexer.state.top=!1,a.tokens=this.lexer.blockTokens(a.text,[]);let c=a.tokens[0];if(a.task&&(c?.type==="text"||c?.type==="paragraph")){a.text=a.text.replace(this.rules.other.listReplaceTask,""),c.raw=c.raw.replace(this.rules.other.listReplaceTask,""),c.text=c.text.replace(this.rules.other.listReplaceTask,"");for(let k=this.lexer.inlineQueue.length-1;k>=0;k--)if(this.rules.other.listIsTask.test(this.lexer.inlineQueue[k].src)){this.lexer.inlineQueue[k].src=this.lexer.inlineQueue[k].src.replace(this.rules.other.listReplaceTask,"");break}let p=this.rules.other.listTaskCheckbox.exec(a.raw);if(p){let k={type:"checkbox",raw:p[0]+" ",checked:p[0]!=="[ ]"};a.checked=k.checked,r.loose?a.tokens[0]&&["paragraph","text"].includes(a.tokens[0].type)&&"tokens"in a.tokens[0]&&a.tokens[0].tokens?(a.tokens[0].raw=k.raw+a.tokens[0].raw,a.tokens[0].text=k.raw+a.tokens[0].text,a.tokens[0].tokens.unshift(k)):a.tokens.unshift({type:"paragraph",raw:k.raw,text:k.raw,tokens:[k]}):a.tokens.unshift(k)}}else a.task&&(a.task=!1);if(!r.loose){let p=a.tokens.filter(h=>h.type==="space"),k=p.length>0&&p.some(h=>this.rules.other.anyLine.test(h.raw));r.loose=k}}if(r.loose)for(let a of r.items){a.loose=!0;for(let c of a.tokens)c.type==="text"&&(c.type="paragraph")}return r}}html(e){let t=this.rules.block.html.exec(e);if(t){let n=te(t[0]);return{type:"html",block:!0,raw:n,pre:t[1]==="pre"||t[1]==="script"||t[1]==="style",text:n}}}def(e){let t=this.rules.block.def.exec(e);if(t){let n=t[1].toLowerCase().replace(this.rules.other.multipleSpaceGlobal," "),s=t[2]?t[2].replace(this.rules.other.hrefBrackets,"$1").replace(this.rules.inline.anyPunctuation,"$1"):"",r=t[3]?t[3].substring(1,t[3].length-1).replace(this.rules.inline.anyPunctuation,"$1"):t[3];return{type:"def",tag:n,raw:L(t[0],"\n"),href:s,title:r}}}table(e){let t=this.rules.block.table.exec(e);if(!t||!this.rules.other.tableDelimiter.test(t[2]))return;let n=ee(t[1]),s=t[2].replace(this.rules.other.tableAlignChars,"").split("|"),r=t[3]?.trim()?t[3].replace(this.rules.other.tableRowBlankLine,"").split("\n"):[],i={type:"table",raw:L(t[0],"\n"),header:[],align:[],rows:[]};if(n.length===s.length){for(let o of s)this.rules.other.tableAlignRight.test(o)?i.align.push("right"):this.rules.other.tableAlignCenter.test(o)?i.align.push("center"):this.rules.other.tableAlignLeft.test(o)?i.align.push("left"):i.align.push(null);for(let o=0;o<n.length;o++)i.header.push({text:n[o],tokens:this.lexer.inline(n[o]),header:!0,align:i.align[o]});for(let o of r)i.rows.push(ee(o,i.header.length).map((u,a)=>({text:u,tokens:this.lexer.inline(u),header:!1,align:i.align[a]})));return i}}lheading(e){let t=this.rules.block.lheading.exec(e);if(t){let n=t[1].trim();return{type:"heading",raw:L(t[0],"\n"),depth:t[2].charAt(0)==="="?1:2,text:n,tokens:this.lexer.inline(n)}}}paragraph(e){let t=this.rules.block.paragraph.exec(e);if(t){let n=t[1].charAt(t[1].length-1)==="\n"?t[1].slice(0,-1):t[1];return{type:"paragraph",raw:t[0],text:n,tokens:this.lexer.inline(n)}}}text(e){let t=this.rules.block.text.exec(e);if(t)return{type:"text",raw:t[0],text:t[0],tokens:this.lexer.inline(t[0])}}escape(e){let t=this.rules.inline.escape.exec(e);if(t)return{type:"escape",raw:t[0],text:t[1]}}tag(e){let t=this.rules.inline.tag.exec(e);if(t)return!this.lexer.state.inLink&&this.rules.other.startATag.test(t[0])?this.lexer.state.inLink=!0:this.lexer.state.inLink&&this.rules.other.endATag.test(t[0])&&(this.lexer.state.inLink=!1),!this.lexer.state.inRawBlock&&this.rules.other.startPreScriptTag.test(t[0])?this.lexer.state.inRawBlock=!0:this.lexer.state.inRawBlock&&this.rules.other.endPreScriptTag.test(t[0])&&(this.lexer.state.inRawBlock=!1),{type:"html",raw:t[0],inLink:this.lexer.state.inLink,inRawBlock:this.lexer.state.inRawBlock,block:!1,text:t[0]}}link(e){let t=this.rules.inline.link.exec(e);if(t){let n=t[2].trim();if(!this.options.pedantic&&this.rules.other.startAngleBracket.test(n)){if(!this.rules.other.endAngleBracket.test(n))return;let i=L(n.slice(0,-1),"\\");if((n.length-i.length)%2===0)return}else{let i=me(t[2],"()");if(i===-2)return;if(i>-1){let u=(t[0].indexOf("!")===0?5:4)+t[1].length+i;t[2]=t[2].substring(0,i),t[0]=t[0].substring(0,u).trim(),t[3]=""}}let s=t[2],r="";if(this.options.pedantic){let i=this.rules.other.pedanticHrefTitle.exec(s);i&&(s=i[1],r=i[3])}else r=t[3]?t[3].slice(1,-1):"";return s=s.trim(),this.rules.other.startAngleBracket.test(s)&&(this.options.pedantic&&!this.rules.other.endAngleBracket.test(n)?s=s.slice(1):s=s.slice(1,-1)),be(t,{href:s&&s.replace(this.rules.inline.anyPunctuation,"$1"),title:r&&r.replace(this.rules.inline.anyPunctuation,"$1")},t[0],this.lexer,this.rules)}}reflink(e,t){let n;if((n=this.rules.inline.reflink.exec(e))||(n=this.rules.inline.nolink.exec(e))){let s=(n[2]||n[1]).replace(this.rules.other.multipleSpaceGlobal," "),r=t[s.toLowerCase()];if(!r){let i=n[0].charAt(0);return{type:"text",raw:i,text:i}}return be(n,r,n[0],this.lexer,this.rules)}}emStrong(e,t,n=""){let s=this.rules.inline.emStrongLDelim.exec(e);if(!s||!s[1]&&!s[2]&&!s[3]&&!s[4]||s[4]&&n.match(this.rules.other.unicodeAlphaNumeric))return;if(!(s[1]||s[3]||"")||!n||this.rules.inline.punctuation.exec(n)){let i=[...s[0]].length-1,o,u,a=i,c=0,p=s[0][0]==="*"?this.rules.inline.emStrongRDelimAst:this.rules.inline.emStrongRDelimUnd;for(p.lastIndex=0,t=t.slice(-1*e.length+i);(s=p.exec(t))!==null;){if(o=s[1]||s[2]||s[3]||s[4]||s[5]||s[6],!o)continue;if(u=[...o].length,s[3]||s[4]){a+=u;continue}else if((s[5]||s[6])&&i%3&&!((i+u)%3)){c+=u;continue}if(a-=u,a>0)continue;u=Math.min(u,u+a+c);let k=[...s[0]][0].length,h=e.slice(0,i+s.index+k+u);if(Math.min(i,u)%2){let f=h.slice(1,-1);return{type:"em",raw:h,text:f,tokens:this.lexer.inlineTokens(f)}}let R=h.slice(2,-2);return{type:"strong",raw:h,text:R,tokens:this.lexer.inlineTokens(R)}}}}codespan(e){let t=this.rules.inline.code.exec(e);if(t){let n=t[2].replace(this.rules.other.newLineCharGlobal," "),s=this.rules.other.nonSpaceChar.test(n),r=this.rules.other.startingSpaceChar.test(n)&&this.rules.other.endingSpaceChar.test(n);return s&&r&&(n=n.substring(1,n.length-1)),{type:"codespan",raw:t[0],text:n}}}br(e){let t=this.rules.inline.br.exec(e);if(t)return{type:"br",raw:t[0]}}del(e,t,n=""){let s=this.rules.inline.delLDelim.exec(e);if(!s)return;if(!(s[1]||"")||!n||this.rules.inline.punctuation.exec(n)){let i=[...s[0]].length-1,o,u,a=i,c=this.rules.inline.delRDelim;for(c.lastIndex=0,t=t.slice(-1*e.length+i);(s=c.exec(t))!==null;){if(o=s[1]||s[2]||s[3]||s[4]||s[5]||s[6],!o||(u=[...o].length,u!==i))continue;if(s[3]||s[4]){a+=u;continue}if(a-=u,a>0)continue;u=Math.min(u,u+a);let p=[...s[0]][0].length,k=e.slice(0,i+s.index+p+u),h=k.slice(i,-i);return{type:"del",raw:k,text:h,tokens:this.lexer.inlineTokens(h)}}}}autolink(e){let t=this.rules.inline.autolink.exec(e);if(t){let n,s;return t[2]==="@"?(n=t[1],s="mailto:"+n):(n=t[1],s=n),{type:"link",raw:t[0],text:n,href:s,tokens:[{type:"text",raw:n,text:n}]}}}url(e){let t;if(t=this.rules.inline.url.exec(e)){let n,s;if(t[2]==="@")n=t[0],s="mailto:"+n;else{let r;do r=t[0],t[0]=this.rules.inline._backpedal.exec(t[0])?.[0]??"";while(r!==t[0]);n=t[0],t[1]==="www."?s="http://"+t[0]:s=t[0]}return{type:"link",raw:t[0],text:n,href:s,tokens:[{type:"text",raw:n,text:n}]}}}inlineText(e){let t=this.rules.inline.text.exec(e);if(t){let n=this.lexer.state.inRawBlock;return{type:"text",raw:t[0],text:t[0],escaped:n}}}};var x=class l{tokens;options;state;inlineQueue;tokenizer;constructor(e){this.tokens=[],this.tokens.links=Object.create(null),this.options=e||T,this.options.tokenizer=this.options.tokenizer||new w,this.tokenizer=this.options.tokenizer,this.tokenizer.options=this.options,this.tokenizer.lexer=this,this.inlineQueue=[],this.state={inLink:!1,inRawBlock:!1,top:!0};let t={other:m,block:q.normal,inline:A.normal};this.options.pedantic?(t.block=q.pedantic,t.inline=A.pedantic):this.options.gfm&&(t.block=q.gfm,this.options.breaks?t.inline=A.breaks:t.inline=A.gfm),this.tokenizer.rules=t}static get rules(){return{block:q,inline:A}}static lex(e,t){return new l(t).lex(e)}static lexInline(e,t){return new l(t).inlineTokens(e)}lex(e){e=e.replace(m.carriageReturn,"\n"),this.blockTokens(e,this.tokens);for(let t=0;t<this.inlineQueue.length;t++){let n=this.inlineQueue[t];this.inlineTokens(n.src,n.tokens)}return this.inlineQueue=[],this.tokens}blockTokens(e,t=[],n=!1){this.tokenizer.lexer=this,this.options.pedantic&&(e=e.replace(m.tabCharGlobal,"    ").replace(m.spaceLine,""));let s=1/0;for(;e;){if(e.length<s)s=e.length;else{this.infiniteLoopError(e.charCodeAt(0));break}let r;if(this.options.extensions?.block?.some(o=>(r=o.call({lexer:this},e,t))?(e=e.substring(r.raw.length),t.push(r),!0):!1))continue;if(r=this.tokenizer.space(e)){e=e.substring(r.raw.length);let o=t.at(-1);r.raw.length===1&&o!==void 0?o.raw+="\n":t.push(r);continue}if(r=this.tokenizer.code(e)){e=e.substring(r.raw.length);let o=t.at(-1);o?.type==="paragraph"||o?.type==="text"?(o.raw+=(o.raw.endsWith("\n")?"":"\n")+r.raw,o.text+="\n"+r.text,this.inlineQueue.at(-1).src=o.text):t.push(r);continue}if(r=this.tokenizer.fences(e)){e=e.substring(r.raw.length),t.push(r);continue}if(r=this.tokenizer.heading(e)){e=e.substring(r.raw.length),t.push(r);continue}if(r=this.tokenizer.hr(e)){e=e.substring(r.raw.length),t.push(r);continue}if(r=this.tokenizer.blockquote(e)){e=e.substring(r.raw.length),t.push(r);continue}if(r=this.tokenizer.list(e)){e=e.substring(r.raw.length),t.push(r);continue}if(r=this.tokenizer.html(e)){e=e.substring(r.raw.length),t.push(r);continue}if(r=this.tokenizer.def(e)){e=e.substring(r.raw.length);let o=t.at(-1);o?.type==="paragraph"||o?.type==="text"?(o.raw+=(o.raw.endsWith("\n")?"":"\n")+r.raw,o.text+="\n"+r.raw,this.inlineQueue.at(-1).src=o.text):this.tokens.links[r.tag]||(this.tokens.links[r.tag]={href:r.href,title:r.title},t.push(r));continue}if(r=this.tokenizer.table(e)){e=e.substring(r.raw.length),t.push(r);continue}if(r=this.tokenizer.lheading(e)){e=e.substring(r.raw.length),t.push(r);continue}let i=e;if(this.options.extensions?.startBlock){let o=1/0,u=e.slice(1),a;this.options.extensions.startBlock.forEach(c=>{a=c.call({lexer:this},u),typeof a=="number"&&a>=0&&(o=Math.min(o,a))}),o<1/0&&o>=0&&(i=e.substring(0,o+1))}if(this.state.top&&(r=this.tokenizer.paragraph(i))){let o=t.at(-1);n&&o?.type==="paragraph"?(o.raw+=(o.raw.endsWith("\n")?"":"\n")+r.raw,o.text+="\n"+r.text,this.inlineQueue.pop(),this.inlineQueue.at(-1).src=o.text):t.push(r),n=i.length!==e.length,e=e.substring(r.raw.length);continue}if(r=this.tokenizer.text(e)){e=e.substring(r.raw.length);let o=t.at(-1);o?.type==="text"?(o.raw+=(o.raw.endsWith("\n")?"":"\n")+r.raw,o.text+="\n"+r.text,this.inlineQueue.pop(),this.inlineQueue.at(-1).src=o.text):t.push(r);continue}if(e){this.infiniteLoopError(e.charCodeAt(0));break}}return this.state.top=!0,t}inline(e,t=[]){return this.inlineQueue.push({src:e,tokens:t}),t}inlineTokens(e,t=[]){this.tokenizer.lexer=this;let n=e,s=null;if(this.tokens.links){let a=Object.keys(this.tokens.links);if(a.length>0)for(;(s=this.tokenizer.rules.inline.reflinkSearch.exec(n))!==null;)a.includes(s[0].slice(s[0].lastIndexOf("[")+1,-1))&&(n=n.slice(0,s.index)+"["+"a".repeat(s[0].length-2)+"]"+n.slice(this.tokenizer.rules.inline.reflinkSearch.lastIndex))}for(;(s=this.tokenizer.rules.inline.anyPunctuation.exec(n))!==null;)n=n.slice(0,s.index)+"++"+n.slice(this.tokenizer.rules.inline.anyPunctuation.lastIndex);let r;for(;(s=this.tokenizer.rules.inline.blockSkip.exec(n))!==null;)r=s[2]?s[2].length:0,n=n.slice(0,s.index+r)+"["+"a".repeat(s[0].length-r-2)+"]"+n.slice(this.tokenizer.rules.inline.blockSkip.lastIndex);n=this.options.hooks?.emStrongMask?.call({lexer:this},n)??n;let i=!1,o="",u=1/0;for(;e;){if(e.length<u)u=e.length;else{this.infiniteLoopError(e.charCodeAt(0));break}i||(o=""),i=!1;let a;if(this.options.extensions?.inline?.some(p=>(a=p.call({lexer:this},e,t))?(e=e.substring(a.raw.length),t.push(a),!0):!1))continue;if(a=this.tokenizer.escape(e)){e=e.substring(a.raw.length),t.push(a);continue}if(a=this.tokenizer.tag(e)){e=e.substring(a.raw.length),t.push(a);continue}if(a=this.tokenizer.link(e)){e=e.substring(a.raw.length),t.push(a);continue}if(a=this.tokenizer.reflink(e,this.tokens.links)){e=e.substring(a.raw.length);let p=t.at(-1);a.type==="text"&&p?.type==="text"?(p.raw+=a.raw,p.text+=a.text):t.push(a);continue}if(a=this.tokenizer.emStrong(e,n,o)){e=e.substring(a.raw.length),t.push(a);continue}if(a=this.tokenizer.codespan(e)){e=e.substring(a.raw.length),t.push(a);continue}if(a=this.tokenizer.br(e)){e=e.substring(a.raw.length),t.push(a);continue}if(a=this.tokenizer.del(e,n,o)){e=e.substring(a.raw.length),t.push(a);continue}if(a=this.tokenizer.autolink(e)){e=e.substring(a.raw.length),t.push(a);continue}if(!this.state.inLink&&(a=this.tokenizer.url(e))){e=e.substring(a.raw.length),t.push(a);continue}let c=e;if(this.options.extensions?.startInline){let p=1/0,k=e.slice(1),h;this.options.extensions.startInline.forEach(R=>{h=R.call({lexer:this},k),typeof h=="number"&&h>=0&&(p=Math.min(p,h))}),p<1/0&&p>=0&&(c=e.substring(0,p+1))}if(a=this.tokenizer.inlineText(c)){e=e.substring(a.raw.length),a.raw.slice(-1)!=="_"&&(o=a.raw.slice(-1)),i=!0;let p=t.at(-1);p?.type==="text"?(p.raw+=a.raw,p.text+=a.text):t.push(a);continue}if(e){this.infiniteLoopError(e.charCodeAt(0));break}}return t}infiniteLoopError(e){let t="Infinite loop on byte: "+e;if(this.options.silent)console.error(t);else throw new Error(t)}};var y=class{options;parser;constructor(e){this.options=e||T}space(e){return""}code({text:e,lang:t,escaped:n}){let s=(t||"").match(m.notSpaceStart)?.[0],r=e.replace(m.endingNewline,"")+"\n";return s?'<pre><code class="language-'+O(s)+'">'+(n?r:O(r,!0))+`</code></pre>\n`:"<pre><code>"+(n?r:O(r,!0))+`</code></pre>\n`}blockquote({tokens:e}){return`<blockquote>\n${this.parser.parse(e)}</blockquote>\n`}html({text:e}){return e}def(e){return""}heading({tokens:e,depth:t}){return`<h${t}>${this.parser.parseInline(e)}</h${t}>\n`}hr(e){return`<hr>\n`}list(e){let t=e.ordered,n=e.start,s="";for(let o=0;o<e.items.length;o++){let u=e.items[o];s+=this.listitem(u)}let r=t?"ol":"ul",i=t&&n!==1?' start="'+n+'"':"";return"<"+r+i+`>\n`+s+"</"+r+`>\n`}listitem(e){return`<li>${this.parser.parse(e.tokens)}</li>\n`}checkbox({checked:e}){return"<input "+(e?'checked="" ':"")+'disabled="" type="checkbox"> '}paragraph({tokens:e}){return`<p>${this.parser.parseInline(e)}</p>\n`}table(e){let t="",n="";for(let r=0;r<e.header.length;r++)n+=this.tablecell(e.header[r]);t+=this.tablerow({text:n});let s="";for(let r=0;r<e.rows.length;r++){let i=e.rows[r];n="";for(let o=0;o<i.length;o++)n+=this.tablecell(i[o]);s+=this.tablerow({text:n})}return s&&(s=`<tbody>${s}</tbody>`),`<table>\n<thead>\n`+t+`</thead>\n`+s+`</table>\n`}tablerow({text:e}){return`<tr>\n${e}</tr>\n`}tablecell(e){let t=this.parser.parseInline(e.tokens),n=e.header?"th":"td";return(e.align?`<${n} align="${e.align}">`:`<${n}>`)+t+`</${n}>\n`}strong({tokens:e}){return`<strong>${this.parser.parseInline(e)}</strong>`}em({tokens:e}){return`<em>${this.parser.parseInline(e)}</em>`}codespan({text:e}){return`<code>${O(e,!0)}</code>`}br(e){return"<br>"}del({tokens:e}){return`<del>${this.parser.parseInline(e)}</del>`}link({href:e,title:t,tokens:n}){let s=this.parser.parseInline(n),r=Y(e);if(r===null)return s;e=r;let i='<a href="'+e+'"';return t&&(i+=' title="'+O(t)+'"'),i+=">"+s+"</a>",i}image({href:e,title:t,text:n,tokens:s}){s&&(n=this.parser.parseInline(s,this.parser.textRenderer));let r=Y(e);if(r===null)return O(n);e=r;let i='<img src="'+e+'" alt="'+O(n)+'"';return t&&(i+=' title="'+O(t)+'"'),i+=">",i}text(e){return"tokens"in e&&e.tokens?this.parser.parseInline(e.tokens):"escaped"in e&&e.escaped?e.text:O(e.text)}};var S=class{strong({text:e}){return e}em({text:e}){return e}codespan({text:e}){return e}del({text:e}){return e}html({text:e}){return e}text({text:e}){return e}link({text:e}){return""+e}image({text:e}){return""+e}br(){return""}checkbox({raw:e}){return e}};var b=class l{options;renderer;textRenderer;constructor(e){this.options=e||T,this.options.renderer=this.options.renderer||new y,this.renderer=this.options.renderer,this.renderer.options=this.options,this.renderer.parser=this,this.textRenderer=new S}static parse(e,t){return new l(t).parse(e)}static parseInline(e,t){return new l(t).parseInline(e)}parse(e){this.renderer.parser=this;let t="";for(let n=0;n<e.length;n++){let s=e[n];if(this.options.extensions?.renderers?.[s.type]){let i=s,o=this.options.extensions.renderers[i.type].call({parser:this},i);if(o!==!1||!["space","hr","heading","code","table","blockquote","list","html","def","paragraph","text"].includes(i.type)){t+=o||"";continue}}let r=s;switch(r.type){case"space":{t+=this.renderer.space(r);break}case"hr":{t+=this.renderer.hr(r);break}case"heading":{t+=this.renderer.heading(r);break}case"code":{t+=this.renderer.code(r);break}case"table":{t+=this.renderer.table(r);break}case"blockquote":{t+=this.renderer.blockquote(r);break}case"list":{t+=this.renderer.list(r);break}case"checkbox":{t+=this.renderer.checkbox(r);break}case"html":{t+=this.renderer.html(r);break}case"def":{t+=this.renderer.def(r);break}case"paragraph":{t+=this.renderer.paragraph(r);break}case"text":{t+=this.renderer.text(r);break}default:{let i='Token with "'+r.type+'" type was not found.';if(this.options.silent)return console.error(i),"";throw new Error(i)}}}return t}parseInline(e,t=this.renderer){this.renderer.parser=this;let n="";for(let s=0;s<e.length;s++){let r=e[s];if(this.options.extensions?.renderers?.[r.type]){let o=this.options.extensions.renderers[r.type].call({parser:this},r);if(o!==!1||!["escape","html","link","image","strong","em","codespan","br","del","text"].includes(r.type)){n+=o||"";continue}}let i=r;switch(i.type){case"escape":{n+=t.text(i);break}case"html":{n+=t.html(i);break}case"link":{n+=t.link(i);break}case"image":{n+=t.image(i);break}case"checkbox":{n+=t.checkbox(i);break}case"strong":{n+=t.strong(i);break}case"em":{n+=t.em(i);break}case"codespan":{n+=t.codespan(i);break}case"br":{n+=t.br(i);break}case"del":{n+=t.del(i);break}case"text":{n+=t.text(i);break}default:{let o='Token with "'+i.type+'" type was not found.';if(this.options.silent)return console.error(o),"";throw new Error(o)}}}return n}};var P=class{options;block;constructor(e){this.options=e||T}static passThroughHooks=new Set(["preprocess","postprocess","processAllTokens","emStrongMask"]);static passThroughHooksRespectAsync=new Set(["preprocess","postprocess","processAllTokens"]);preprocess(e){return e}postprocess(e){return e}processAllTokens(e){return e}emStrongMask(e){return e}provideLexer(e=this.block){return e?x.lex:x.lexInline}provideParser(e=this.block){return e?b.parse:b.parseInline}};var C=class{defaults=_();options=this.setOptions;parse=this.parseMarkdown(!0);parseInline=this.parseMarkdown(!1);Parser=b;Renderer=y;TextRenderer=S;Lexer=x;Tokenizer=w;Hooks=P;constructor(...e){this.use(...e)}walkTokens(e,t){let n=[];for(let s of e)switch(n=n.concat(t.call(this,s)),s.type){case"table":{let r=s;for(let i of r.header)n=n.concat(this.walkTokens(i.tokens,t));for(let i of r.rows)for(let o of i)n=n.concat(this.walkTokens(o.tokens,t));break}case"list":{let r=s;n=n.concat(this.walkTokens(r.items,t));break}default:{let r=s;this.defaults.extensions?.childTokens?.[r.type]?this.defaults.extensions.childTokens[r.type].forEach(i=>{let o=r[i].flat(1/0);n=n.concat(this.walkTokens(o,t))}):r.tokens&&(n=n.concat(this.walkTokens(r.tokens,t)))}}return n}use(...e){let t=this.defaults.extensions||{renderers:{},childTokens:{}};return e.forEach(n=>{let s={...n};if(s.async=this.defaults.async||s.async||!1,n.extensions&&(n.extensions.forEach(r=>{if(!r.name)throw new Error("extension name required");if("renderer"in r){let i=t.renderers[r.name];i?t.renderers[r.name]=function(...o){let u=r.renderer.apply(this,o);return u===!1&&(u=i.apply(this,o)),u}:t.renderers[r.name]=r.renderer}if("tokenizer"in r){if(!r.level||r.level!=="block"&&r.level!=="inline")throw new Error("extension level must be 'block' or 'inline'");let i=t[r.level];i?i.unshift(r.tokenizer):t[r.level]=[r.tokenizer],r.start&&(r.level==="block"?t.startBlock?t.startBlock.push(r.start):t.startBlock=[r.start]:r.level==="inline"&&(t.startInline?t.startInline.push(r.start):t.startInline=[r.start]))}"childTokens"in r&&r.childTokens&&(t.childTokens[r.name]=r.childTokens)}),s.extensions=t),n.renderer){let r=this.defaults.renderer||new y(this.defaults);for(let i in n.renderer){if(!(i in r))throw new Error(`renderer '${i}' does not exist`);if(["options","parser"].includes(i))continue;let o=i,u=n.renderer[o],a=r[o];r[o]=(...c)=>{let p=u.apply(r,c);return p===!1&&(p=a.apply(r,c)),p||""}}s.renderer=r}if(n.tokenizer){let r=this.defaults.tokenizer||new w(this.defaults);for(let i in n.tokenizer){if(!(i in r))throw new Error(`tokenizer '${i}' does not exist`);if(["options","rules","lexer"].includes(i))continue;let o=i,u=n.tokenizer[o],a=r[o];r[o]=(...c)=>{let p=u.apply(r,c);return p===!1&&(p=a.apply(r,c)),p}}s.tokenizer=r}if(n.hooks){let r=this.defaults.hooks||new P;for(let i in n.hooks){if(!(i in r))throw new Error(`hook '${i}' does not exist`);if(["options","block"].includes(i))continue;let o=i,u=n.hooks[o],a=r[o];P.passThroughHooks.has(i)?r[o]=c=>{if(this.defaults.async&&P.passThroughHooksRespectAsync.has(i))return(async()=>{let k=await u.call(r,c);return a.call(r,k)})();let p=u.call(r,c);return a.call(r,p)}:r[o]=(...c)=>{if(this.defaults.async)return(async()=>{let k=await u.apply(r,c);return k===!1&&(k=await a.apply(r,c)),k})();let p=u.apply(r,c);return p===!1&&(p=a.apply(r,c)),p}}s.hooks=r}if(n.walkTokens){let r=this.defaults.walkTokens,i=n.walkTokens;s.walkTokens=function(o){let u=[];return u.push(i.call(this,o)),r&&(u=u.concat(r.call(this,o))),u}}this.defaults={...this.defaults,...s}}),this}setOptions(e){return this.defaults={...this.defaults,...e},this}lexer(e,t){return x.lex(e,t??this.defaults)}parser(e,t){return b.parse(e,t??this.defaults)}parseMarkdown(e){return(n,s)=>{let r={...s},i={...this.defaults,...r},o=this.onError(!!i.silent,!!i.async);if(this.defaults.async===!0&&r.async===!1)return o(new Error("marked(): The async option was set to true by an extension. Remove async: false from the parse options object to return a Promise."));if(typeof n>"u"||n===null)return o(new Error("marked(): input parameter is undefined or null"));if(typeof n!="string")return o(new Error("marked(): input parameter is of type "+Object.prototype.toString.call(n)+", string expected"));if(i.hooks&&(i.hooks.options=i,i.hooks.block=e),i.async)return(async()=>{let u=i.hooks?await i.hooks.preprocess(n):n,c=await(i.hooks?await i.hooks.provideLexer(e):e?x.lex:x.lexInline)(u,i),p=i.hooks?await i.hooks.processAllTokens(c):c;i.walkTokens&&await Promise.all(this.walkTokens(p,i.walkTokens));let h=await(i.hooks?await i.hooks.provideParser(e):e?b.parse:b.parseInline)(p,i);return i.hooks?await i.hooks.postprocess(h):h})().catch(o);try{i.hooks&&(n=i.hooks.preprocess(n));let a=(i.hooks?i.hooks.provideLexer(e):e?x.lex:x.lexInline)(n,i);i.hooks&&(a=i.hooks.processAllTokens(a)),i.walkTokens&&this.walkTokens(a,i.walkTokens);let p=(i.hooks?i.hooks.provideParser(e):e?b.parse:b.parseInline)(a,i);return i.hooks&&(p=i.hooks.postprocess(p)),p}catch(u){return o(u)}}}onError(e,t){return n=>{if(n.message+="\nPlease report this to https://github.com/markedjs/marked.",e){let s="<p>An error occurred:</p><pre>"+O(n.message+"",!0)+"</pre>";return t?Promise.resolve(s):s}if(t)return Promise.reject(n);throw n}}};var M=new C;function g(l,e){return M.parse(l,e)}g.options=g.setOptions=function(l){return M.setOptions(l),g.defaults=M.defaults,Q(g.defaults),g};g.getDefaults=_;g.defaults=T;g.use=function(...l){return M.use(...l),g.defaults=M.defaults,Q(g.defaults),g};g.walkTokens=function(l,e){return M.walkTokens(l,e)};g.parseInline=M.parseInline;g.Parser=b;g.parser=b.parse;g.Renderer=y;g.TextRenderer=S;g.Lexer=x;g.lexer=x.lex;g.Tokenizer=w;g.Hooks=P;g.parse=g;var ht=g.options,kt=g.setOptions,dt=g.use,gt=g.walkTokens,ft=g.parseInline,mt=g,xt=b.parse,bt=x.lex;if(__exports!=exports)module.exports=exports;return module.exports}));</script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+    --bg: #1c1c1e;
+    --sidebar: #252528;
+    --card: #2c2c30;
+    --accent: #64b5f6;
+    --accent2: #81c784;
+    --text: #f0f0f0;
+    --text-dim: #a8a8b0;
+    --border: #3a3a40;
+    --hover: #333338;
+    --danger: #ef5350;
+    --code-bg: #151518;
+    --gold: #ffd54f;
+}
+body {
+    font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 320px;
+    min-width: 320px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+.sidebar-header {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+}
+.sidebar-header h1 {
+    font-size: 20px;
+    color: var(--accent);
+    margin-bottom: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+.sidebar-header h1:hover { opacity: 0.85; }
+
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: var(--text-dim);
+}
+.breadcrumb a {
+    color: var(--accent);
+    text-decoration: none;
+    cursor: pointer;
+}
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb .sep { color: var(--border); }
+
+.search-box {
+    width: 100%;
+    padding: 9px 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+    transition: border 0.2s;
+}
+.search-box:focus { border-color: var(--accent); }
+.search-box::placeholder { color: var(--text-dim); }
+
+/* Folder list */
+.folder-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 0;
+}
+.folder-list::-webkit-scrollbar, .note-list::-webkit-scrollbar, .content-area::-webkit-scrollbar, .live-preview::-webkit-scrollbar { width: 4px; }
+.folder-list::-webkit-scrollbar-thumb, .note-list::-webkit-scrollbar-thumb, .content-area::-webkit-scrollbar-thumb, .live-preview::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.content-area::-webkit-scrollbar { width: 6px; }
+.folder-item {
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+}
+.folder-item:hover { background: var(--hover); }
+.folder-item .folder-icon { font-size: 24px; }
+.folder-item .folder-info { flex: 1; }
+.folder-item .folder-name {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+.folder-item .folder-count {
+    font-size: 12px;
+    color: var(--text-dim);
+}
+
+/* Note list */
+.note-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 0;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px 6px;
+    font-size: 13px;
+    color: var(--accent);
+    cursor: pointer;
+    user-select: none;
+}
+.back-btn:hover { opacity: 0.8; }
+
+.note-item {
+    padding: 11px 20px 11px 24px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+.note-item:hover { background: var(--hover); }
+.note-item.active {
+    background: var(--card);
+    border-left-color: var(--accent);
+}
+.note-item .pin-icon {
+    font-size: 12px;
+    color: var(--gold);
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+.note-item .note-body { flex: 1; min-width: 0; }
+.note-item .title {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.note-item .meta {
+    font-size: 11px;
+    color: var(--text-dim);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.note-item .tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+}
+.tag-builtin { background: rgba(129,199,116,0.2); color: var(--accent2); }
+.tag-user { background: rgba(255,183,77,0.2); color: #ffb74d; }
+.tag-diary { background: rgba(255,213,79,0.2); color: var(--gold); }
+
+.empty-msg {
+    text-align: center;
+    color: var(--text-dim);
+    padding: 40px 20px;
+    font-size: 14px;
+}
+
+/* New note button */
+.new-note-area {
+    padding: 8px 20px 12px;
+    border-top: 1px solid var(--border);
+}
+.btn-new-note {
+    width: 100%;
+    padding: 8px;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+.btn-new-note:hover { background: var(--card); border-color: var(--accent); }
+
+/* Main */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+.toolbar {
+    padding: 12px 30px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 60px;
+}
+.toolbar .note-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+}
+.toolbar-actions { display: flex; gap: 8px; }
+.btn {
+    padding: 6px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.btn-primary { background: var(--accent); color: #000; }
+.btn-primary:hover { background: #90caf9; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { opacity: 0.85; }
+.btn-edit { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+.btn-edit:hover { background: var(--hover); }
+.btn-pin { background: var(--card); color: var(--gold); border: 1px solid var(--border); }
+.btn-pin:hover { background: var(--hover); }
+.btn-pin.active { background: rgba(255,213,79,0.15); border-color: var(--gold); }
+
+.content-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px 40px;
+}
+
+/* Shared markdown body */
+.markdown-body h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--accent);
+}
+.markdown-body h2 {
+    font-size: 20px;
+    margin: 24px 0 12px;
+    color: var(--accent2);
+}
+.markdown-body h3 {
+    font-size: 16px;
+    margin: 20px 0 10px;
+    color: #ffb74d;
+}
+.markdown-body p {
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+.markdown-body ul, .markdown-body ol {
+    padding-left: 24px;
+    margin-bottom: 12px;
+    line-height: 1.8;
+}
+.markdown-body li { margin-bottom: 4px; }
+.markdown-body strong { color: #fff; }
+.markdown-body code {
+    background: var(--code-bg);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    font-size: 13px;
+    color: #ce93d8;
+}
+.markdown-body pre {
+    background: var(--code-bg);
+    padding: 16px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    overflow-x: auto;
+    margin-bottom: 16px;
+}
+.markdown-body pre code {
+    background: none;
+    padding: 0;
+    color: #e0e0e0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.markdown-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+}
+.markdown-body th, .markdown-body td {
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    text-align: left;
+}
+.markdown-body th { background: var(--card); color: var(--accent); }
+.markdown-body blockquote {
+    border-left: 3px solid var(--accent);
+    padding: 8px 16px;
+    margin: 12px 0;
+    background: var(--card);
+    border-radius: 0 6px 6px 0;
+    color: var(--text-dim);
+}
+.markdown-body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin: 8px 0;
+    cursor: zoom-in;
+}
+.markdown-body hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+}
+
+/* Editor */
+.editor-area {
+    flex: 1;
+    display: none;
+    flex-direction: column;
+    padding: 20px 30px;
+}
+.editor-area.show { display: flex; }
+.content-area.hide { display: none; }
+.editor-title {
+    padding: 12px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 18px;
+    margin-bottom: 12px;
+    outline: none;
+}
+.editor-title:focus { border-color: var(--accent); }
+.editor-body {
+    flex: 1;
+    padding: 16px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    resize: none;
+    outline: none;
+}
+.editor-body:focus { border-color: var(--accent); }
+
+/* Live preview */
+.live-preview {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 8px;
+    max-height: 420px;
+    overflow-y: auto;
+    background: var(--bg);
+    line-height: 1.8;
+}
+/* Preview toggle badge */
+.preview-badge {
+    font-size: 12px;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+}
+.preview-badge input[type="checkbox"] {
+    accent-color: var(--accent);
+}
+
+.lightbox {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+.lightbox.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+.lightbox img {
+    max-width: 92%;
+    max-height: 92%;
+    border-radius: 8px;
+    object-fit: contain;
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-header">
+        <h1 onclick="goHome()">📓 Godot 学习笔记</h1>
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <input class="search-box" id="searchBox" placeholder="搜索当前文件夹..." oninput="renderNoteList()">
+    </div>
+    <div id="sidebarContent"></div>
+</div>
+
+<div class="main">
+    <div class="toolbar">
+        <span class="note-title" id="noteTitle">选择一个笔记</span>
+        <div class="toolbar-actions" id="toolbarActions"></div>
+    </div>
+    <div class="content-area markdown-body" id="contentArea"></div>
+    <div class="editor-area" id="editorArea">
+        <input class="editor-title" id="editorTitle" placeholder="笔记标题">
+        <textarea class="editor-body" id="editorBody" placeholder="在这里写笔记... 支持 Markdown 语法" oninput="updateLivePreview()"></textarea>
+        <input type="file" id="imageUpload" accept="image/*" style="display:none" onchange="handleImageUpload(event)">
+        <div style="display:flex;gap:12px;margin-top:8px;align-items:center;">
+            <button class="btn btn-edit" onclick="insertImage()">🖼 添加图片</button>
+            <button class="btn btn-edit" onclick="insertTableQA()">📋 问答表格</button>
+            <label class="preview-badge">
+                <input type="checkbox" id="previewToggle" checked onchange="togglePreview()"> 👁 实时预览
+            </label>
+        </div>
+        <div class="live-preview markdown-body" id="livePreview"></div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+            <button class="btn btn-primary" onclick="saveEdit()">💾 保存</button>
+            <button class="btn btn-edit" onclick="cancelEdit()">取消</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ============================================================
+// 内置笔记数据
+// ============================================================
+const BUILTIN_NOTES = [
+  {
+    id: "builtin-1", title: "GDScript 基础", category: "基础语法",
+    content: `# GDScript 基础\n\n## 变量声明\n\n\`\`\`gdscript\nvar a = 5                    # 自动推断\nvar b: int = 5               # 类型标注\nvar c := 5                   # 冒号等号自动推断类型\n\`\`\`\n\n## 常量与枚举\n\n\`\`\`gdscript\nconst SPEED = 300.0\nconst JUMP_VELOCITY = -400.0\n\nenum AnimStyle { NORMA, ARMED }\n\`\`\`\n\n## 内置类型\n\n| 类型 | 说明 |\n|------|------|\n| int | 整数 |\n| float | 浮点数 |\n| bool | 布尔值 |\n| String | 字符串 |\n| Vector2 | 二维向量 |\n| Vector2i | 整数二维向量 |\n| Color | 颜色 |\n| Array | 数组，可类型化 |\n| Dictionary | 字典 |\n\n## Vector2 方向常量\n\n\`\`\`gdscript\nVector2.ZERO    # (0, 0)\nVector2.UP      # (0, -1)\nVector2.DOWN    # (0, 1)\nVector2.LEFT    # (-1, 0)\nVector2.RIGHT   # (1, 0)\n\`\`\`\n\n## 函数定义\n\n\`\`\`gdscript\nfunc 函数名(参数: 类型) -> 返回类型:\n    return 值\n\nfunc sum(a: float, b: float) -> float:\n    return a + b\n\`\`\`\n\n## 三目运算符\n\n\`\`\`gdscript\nvar value = A if condition else B\nvar prefix = "norma_" if anim_style == AnimStyle.NORMA else "armed_"\n\`\`\``
+  },
+  {
+    id: "builtin-2", title: "节点与场景", category: "节点场景",
+    content: `# 节点与场景\n\n## 核心概念\n\n- **节点（Node）**：游戏的基本组成单元\n- **场景（Scene）**：节点的树形结构，保存为 .tscn 文件\n- **节点树（Scene Tree）**：所有正在运行的场景组成的树\n\n## 常用节点类型\n\n| 节点 | 用途 |\n|------|------|\n| Node2D | 2D 基类，有位置旋转缩放 |\n| CharacterBody2D | 可控角色身体 |\n| AnimatedSprite2D | 播放帧动画 |\n| Sprite2D | 静态精灵 |\n| CollisionShape2D | 碰撞形状 |\n| Area2D | 检测区域 |\n| Camera2D | 摄像机 |\n\n## 场景实例化\n\n\`\`\`gdscript\nvar scene = preload("res://path/to/scene.tscn").instantiate()\nadd_child(scene)\n\nvar scene = load("res://path/to/scene.tscn").instantiate()\nadd_child(scene)\n\`\`\`\n\n## preload vs load\n\n| 特性 | preload | load |\n|------|---------|------|\n| 时机 | 编译时 | 运行时 |\n| 路径 | 固定 | 可动态 |\n| 性能 | 更快 | 相对慢 |\n\n## 节点引用\n\n\`\`\`gdscript\n$Sprite2D\n$BodySprite\n$"Path/To/Node"\n\n@onready var sprite: AnimatedSprite2D = $BodySprite\n@export var target: Node2D\n\`\`\``
+  },
+  {
+    id: "builtin-3", title: "节点生命周期", category: "节点场景",
+    content: `# 节点生命周期\n\n## 执行顺序\n\n\`\`\`\n_init()               # 对象创建，未进入场景树\n  ↓\n_enter_tree()         # 进入场景树（可多次触发）\n  ↓\n_ready()              # 节点及子节点就绪（只一次）\n  ↓\n_process(delta)       # 每帧调用（帧率可变）\n_physics_process(delta) # 固定 60 FPS\n  ↓\n_exit_tree()          # 退出场景树\n\`\`\`\n\n## 各方法用途\n\n| 方法 | 用途 |\n|------|------|\n| _init() | 初始化不依赖场景树的变量 |\n| _enter_tree() | 早期设置 |\n| _ready() | 最常用：获取子节点、连接信号 |\n| _process(delta) | 视觉更新、UI动画 |\n| _physics_process(delta) | 物理相关：移动、碰撞 |\n| _exit_tree() | 清理资源 |\n\n## 示例\n\n\`\`\`gdscript\nextends CharacterBody2D\n@onready var sprite: AnimatedSprite2D = $Sprite\nfunc _ready() -> void:\n    sprite.play("idle")\nfunc _physics_process(delta: float) -> void:\n    move_and_slide()\n\`\`\``
+  },
+  {
+    id: "builtin-4", title: "信号系统 Signal", category: "基础语法",
+    content: `# 信号系统（Signal）\n\n## 什么是信号\n\nGodot 的观察者模式实现。节点发射信号，连接的接收方执行函数。用于解耦通信。\n\n## 自定义信号\n\n\`\`\`gdscript\nsignal health_changed(current: int, max: int)\nsignal died()\nhealth_changed.emit(health, max_health)\ndied.emit()\n\`\`\`\n\n## 连接信号\n\n### 编辑器连接\nNode 面板 → Signals 标签 → 选择信号 → Connect\n\n### 代码连接\n\n\`\`\`gdscript\nemitter.signal_name.connect(receiver.method_name)\n$Button.button_up.connect(_on_button_pressed)\n$Button.button_up.connect(_on_button_pressed.bind("hello"))\n\`\`\`\n\n## 信号解耦\n\n\`\`\`gdscript\n# ❌ 坏做法\nget_parent().add_child(bullet)\n# ✅ 好做法\nsignal shoot(bullet_scene, position, direction)\n\`\`\`\n\n## await 等待信号\n\n\`\`\`gdscript\nawait $Button.button_up\nawait get_tree().create_timer(3.0).timeout\nvar result = await some_function()\n\`\`\``
+  },
+  {
+    id: "builtin-5", title: "帧动画 AnimatedSprite2D", category: "动画输入",
+    content: `# 动画系统\n\n## AnimatedSprite2D 基础\n\n\`\`\`gdscript\n@onready var sprite: AnimatedSprite2D = $BodySprite\nsprite.play("norma_down")\nsprite.stop()\n\`\`\`\n\n## 你的项目动画命名\n\n\`\`\`\nnorma_down     普通模式-朝下\nnorma_left     普通模式-朝左\nnorma_right    普通模式-朝右\nnorma_up       普通模式-朝上\narmed_down     武装模式-朝下\narmed_left     武装模式-朝左\narmed_right    武装模式-朝右\narmed_up       武装模式-朝上\ndeath          死亡动画\n\`\`\`\n\n## 切换优化（避免重复播放）\n\n\`\`\`gdscript\nvar current_anim := ""\nif anim_name != current_anim:\n    current_anim = anim_name\n    body_sprite.play(anim_name)\n\`\`\``
+  },
+  {
+    id: "builtin-6", title: "输入系统 Input", category: "动画输入",
+    content: `# 输入系统\n\n## Input Map\n\n**设置路径**：项目 → 项目设置 → 输入映射\n\n## 常用方法\n\n\`\`\`gdscript\nvar h := Input.get_axis("move_left", "move_right")\nvar v := Input.get_axis("move_up", "move_down")\n\nif Input.is_action_just_pressed("jump"):\n    velocity.y = JUMP_VELOCITY\n\nif Input.is_action_pressed("sprint"):\n    speed = run_speed\n\`\`\`\n\n## _input() 直接检测键位\n\n\`\`\`gdscript\nfunc _input(event: InputEvent) -> void:\n    if event is InputEventKey and event.keycode == KEY_E and event.pressed and not event.echo:\n        toggle_mode()\n\`\`\`\n\n## WASD 绑定建议\n\n| 动作 | 按键 |\n|------|------|\n| move_left | A / ← |\n| move_right | D / → |\n| move_up | W / ↑ |\n| move_down | S / ↓ |\n| interact | E |`
+  },
+  {
+    id: "builtin-7", title: "俯视角移动", category: "物理移动",
+    content: `# 移动与物理\n\n## 俯视角 RPG 移动\n\n\`\`\`gdscript\nextends CharacterBody2D\n@export var move_speed: float = 300.0\n\nfunc _physics_process(delta: float) -> void:\n    var dir_x := Input.get_axis("move_left", "move_right")\n    var dir_y := Input.get_axis("move_up", "move_down")\n    velocity.x = dir_x * move_speed\n    velocity.y = dir_y * move_speed\n    move_and_slide()\n\`\`\`\n\n## 判断主要朝向\n\n\`\`\`gdscript\nvar dir := Vector2(velocity.x, velocity.y)\nif dir.length() > 0:\n    if abs(dir.x) > abs(dir.y):\n        last_direction = Vector2.LEFT if dir.x < 0 else Vector2.RIGHT\n    elif dir.y != 0:\n        last_direction = Vector2.UP if dir.y < 0 else Vector2.DOWN\n\`\`\`\n\n## 常用方法\n\n| 方法 | 说明 |\n|------|------|\n| move_and_slide() | 移动+碰撞 |\n| is_on_floor() | 是否在地面 |\n| is_on_wall() | 是否在墙上 |\n| get_gravity() | 默认重力 |\n| move_toward() | 平滑移动到目标值 |`
+  },
+  {
+    id: "builtin-8", title: "注解 @export @onready", category: "基础语法",
+    content: `# 注解系统\n\n## @export\n\n\`\`\`gdscript\n@export var speed: float = 100.0\n@export var player_name: String = "Player"\n@export var target_node: Node2D\n@export_range(0, 100, 0.5) var volume: float = 50\n@export_file("*.tscn") var scene_file: String\n@export_enum("Sunny", "Rainy") var weather: String\n\`\`\`\n\n## @onready\n\n\`\`\`gdscript\n# ❌ 报错\nvar sprite = $Sprite\n# ✅ 正确\n@onready var sprite = $Sprite\n\`\`\`\n\n## 带 setter 的导出属性\n\n\`\`\`gdscript\n@export var anim_style: AnimStyle = AnimStyle.NORMA:\n    set(v):\n        anim_style = v\n        if is_node_ready():\n            _update_effect()\n\`\`\`\n\n## @tool\n\n放在脚本最顶部，让脚本在编辑器中也能执行。`
+  },
+  {
+    id: "builtin-9", title: "Autoload 与 await", category: "进阶功能",
+    content: `# Autoload 与 await 协程\n\n## Autoload（全局单例）\n\n设置：项目 → 项目设置 → 全局 → Autoload\n\n\`\`\`gdscript\n# GameManager.gd（设为 Autoload）\nextends Node\nvar score: int = 0\nfunc add_score(p: int) -> void:\n    score += p\n\n# 任何脚本中直接访问\nGameManager.add_score(10)\nprint(GameManager.score)\n\`\`\`\n\n适用场景：全局数据、场景切换管理器、音频管理器\n\n## await 协程\n\n\`\`\`gdscript\nawait $Button.button_up\nawait get_tree().create_timer(3.0).timeout\nvar result = await some_function()\n\`\`\`\n\n## yield → await 迁移\n\n| Godot 3 | Godot 4 |\n|---------|---------|\n| yield(obj, "signal") | await obj.signal |\n| yield(get_tree().create_timer(t), "timeout") | await get_tree().create_timer(t).timeout |`
+  },
+  {
+    id: "builtin-10", title: "调试与错误处理", category: "进阶功能",
+    content: `# 调试与错误处理\n\n## 打印输出\n\n\`\`\`gdscript\nprint("普通信息")\nprinterr("错误信息")\nprint_debug("调试信息")\nprint_stack()\n\`\`\`\n\n## 推送错误到调试器\n\n\`\`\`gdscript\npush_error("出错了！")\npush_warning("注意！")\n\`\`\`\n\n## assert 断言\n\n\`\`\`gdscript\nassert(speed > 0, "speed 必须大于 0")\n\`\`\`\n\n⚠️ assert 只在编辑器/调试版运行，发布版不执行！\n\n## 常见报错\n\n| 报错 | 原因 |\n|------|------|\n| Invalid get index 'X' (base: Nil) | 访问 null 对象 |\n| InputMap action "X" doesn't exist | Input Map 没定义 |\n| Cyclic resource inclusion | 循环引用 |\n| Unexpected "Indent" | 缩进错误 |\n| Can't play animation X | 动画名不存在 |`
+  },
+  {
+    id: "builtin-11", title: "综合示例：人物脚本完整解析", category: "综合示例",
+    content: `# 综合示例：人物脚本完整解析\n\n## 完整代码\n\n\`\`\`gdscript\nextends CharacterBody2D\n\n@export var move_speed: float = 300.0\n\n@onready var body_sprite: AnimatedSprite2D = $BodySprite\n@onready var armed_effect: AnimatedSprite2D = $ArmedEffectSprite\n\nenum AnimStyle { NORMA, ARMED }\n@export var anim_style: AnimStyle = AnimStyle.NORMA:\n    set(v):\n        anim_style = v\n        if is_node_ready():\n            _update_effect_visibility()\n\nvar last_direction := Vector2.DOWN\nvar current_anim := ""\n\nfunc _ready() -> void:\n    _update_effect_visibility()\n\nfunc _input(event: InputEvent) -> void:\n    if event is InputEventKey and event.keycode == KEY_E and event.pressed and not event.echo:\n        anim_style = AnimStyle.ARMED if anim_style == AnimStyle.NORMA else AnimStyle.NORMA\n\nfunc _update_effect_visibility() -> void:\n    var show = anim_style == AnimStyle.ARMED\n    armed_effect.visible = show\n    if show:\n        armed_effect.play("default")\n    else:\n        armed_effect.stop()\n\nfunc _physics_process(delta: float) -> void:\n    var direction := Input.get_axis("move_left", "move_right")\n    var direction_y := Input.get_axis("move_up", "move_down")\n    velocity.x = direction * move_speed\n    velocity.y = direction_y * move_speed\n    move_and_slide()\n    update_animation()\n\nfunc update_animation() -> void:\n    var dir := Vector2(velocity.x, velocity.y)\n    if dir.length() > 0:\n        if abs(dir.x) > abs(dir.y):\n            last_direction = Vector2.LEFT if dir.x < 0 else Vector2.RIGHT\n        elif dir.y != 0:\n            last_direction = Vector2.UP if dir.y < 0 else Vector2.DOWN\n\n    if last_direction == Vector2.LEFT:\n        armed_effect.scale.x = -abs(armed_effect.scale.x)\n    elif last_direction == Vector2.RIGHT:\n        armed_effect.scale.x = abs(armed_effect.scale.x)\n\n    var prefix = "norma_" if anim_style == AnimStyle.NORMA else "armed_"\n    var anim_name = prefix + _dir_name(last_direction)\n\n    if anim_name != current_anim:\n        current_anim = anim_name\n        body_sprite.play(anim_name)\n\nfunc _dir_name(dir: Vector2) -> String:\n    if dir == Vector2.LEFT:   return "left"\n    elif dir == Vector2.RIGHT: return "right"\n    elif dir == Vector2.UP:   return "up"\n    return "down"\n\`\`\`\n\n## 功能概览\n\n| 功能 | 实现方式 |\n|------|---------|\n| WASD 移动 | Input.get_axis + velocity |\n| 朝向判断 | abs(x) > abs(y) 比较 |\n| 帧动画切换 | last_direction 拼接动画名 |\n| ARMED 切换 | 按 E → setter → 更新前缀 |\n| 浮游炮显隐 | ArmedEffectSprite visible |\n| 避免重复播放 | current_anim 缓存对比 |`
+  },
+  {
+    id: "builtin-12", title: "TileMapLayer 地面层与装饰层", category: "节点场景",
+    content: `# TileMapLayer：Ground 与 Overlay\n\n在 Godot 4 中，GroundTileMapLayer 和 OverlayTileMapLayer 都是 TileMapLayer 节点，只是命名和用途不同。\n\n## 常见分工\n\n| 层 | 用途 | 碰撞 |\n|----|------|------|\n| Ground（地面层） | 草地、道路、地板等基底 | ✅ 有碰撞 |\n| Overlay（装饰层） | 小花、石头、阴影、藤蔓 | ❌ 无碰撞 |\n\n## 为什么分开？\n\n- 独立编辑：地面和装饰分开绘制，不干扰\n- 独立控制：运行时可以单独隐藏装饰层\n- 渲染顺序：通过 Z-index / Y-sort 控制前后关系\n- 碰撞分离：地面层管能不能走，装饰层管好不好看\n\n## 常见坑\n\n**循环引用报错**：\n\`\`\`\nAnother resource is loaded from path (possible cyclic resource inclusion)\n\`\`\`\n原因：TileSet 里的图块被设为场景图块并指向了 Player.tscn。`
+  },
+  {
+    id: "builtin-13", title: "Godot 节点速查表", category: "节点场景",
+    content: `# Godot 节点速查表\n\n## 常用节点\n\n| 节点 | 说明 |\n|------|------|\n| Camera2D | 2D 场景的相机节点 |\n| TileMapLayer | 基于 2D 图块的地图节点 |\n| CharacterBody2D | 通过脚本移动的 2D 物理物体 |\n| CollisionShape2D | 提供碰撞形状的节点 |\n| AnimatedSprite2D | 播放帧动画的精灵节点 |\n| Node2D | 所有 2D 节点的基类 |\n| RigidBody2D | 由物理仿真移动的 2D 物理体 |\n| StaticBody2D | 无法被外力移动的 2D 物理体 |\n| Area2D | 检测进入/离开区域的节点 |\n\n## 关系说明\n\n- **Node2D** 是所有 2D 节点的基础类\n- **CharacterBody2D / RigidBody2D / StaticBody2D / Area2D** 属于物理体，继承自 CollisionObject2D\n- **TileMapLayer** 使用 TileSet 资源绘制图块地图\n- **AnimatedSprite2D** 使用 SpriteFrames 资源管理帧动画`
+  }
+];
+
+// ============================================================
+// 状态
+// ============================================================
+const STORAGE_KEY = "godot_notes_user_notes";
+const editor = document.getElementById('editorArea');
+const PINNED_KEY = "godot_notes_pinned_ids";
+const HIDDEN_KEY = "godot_notes_hidden_ids";
+const IMAGE_STORE_KEY = "godot_notes_images";
+let userNotes = [];
+let pinnedIds = [];
+let hiddenIds = [];
+let imageStore = {};
+let currentFolder = null;
+let currentNoteId = null;
+let isEditing = false;
+
+// ============================================================
+// 数据管理
+// ============================================================
+function loadUserNotes() {
+  try {
+    const data = localStorage.getItem(STORAGE_KEY);
+    userNotes = data ? JSON.parse(data) : [];
+  } catch(e) { userNotes = []; }
+}
+
+function loadPinnedIds() {
+  try {
+    const data = localStorage.getItem(PINNED_KEY);
+    pinnedIds = data ? JSON.parse(data) : [];
+  } catch(e) { pinnedIds = []; }
+}
+
+function savePinnedIds() {
+  localStorage.setItem(PINNED_KEY, JSON.stringify(pinnedIds));
+}
+
+function isPinned(id) {
+  return pinnedIds.includes(id);
+}
+
+function togglePin(id) {
+  if (isPinned(id)) {
+    pinnedIds = pinnedIds.filter(i => i !== id);
+  } else {
+    pinnedIds.push(id);
+  }
+  savePinnedIds();
+  render();
+  showToast(isPinned(id) ? "已置顶" : "已取消置顶");
+}
+
+function saveUserNotes() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(userNotes));
+}
+
+function loadHiddenIds() {
+  try { hiddenIds = JSON.parse(localStorage.getItem(HIDDEN_KEY)) || []; }
+  catch(e) { hiddenIds = []; }
+}
+function saveHiddenIds() {
+  localStorage.setItem(HIDDEN_KEY, JSON.stringify(hiddenIds));
+}
+function isHidden(id) {
+  return hiddenIds.includes(id);
+}
+function restoreAllBuiltin() {
+  hiddenIds = [];
+  saveHiddenIds();
+  render();
+  showToast("已恢复所有内置笔记");
+}
+
+// ============================================================
+// 图片存储（独立保存，不污染 markdown）
+// ============================================================
+function loadImageStore() {
+  try { imageStore = JSON.parse(localStorage.getItem(IMAGE_STORE_KEY)) || {}; }
+  catch(e) { imageStore = {}; }
+}
+function saveImageStore() {
+  localStorage.setItem(IMAGE_STORE_KEY, JSON.stringify(imageStore));
+}
+function resolveImages(text) {
+  return text.replace(/@img:(\w+)/g, (match, id) => imageStore[id] || match);
+}
+function safeRender(text) {
+  if (typeof marked === 'undefined') return '<div style="color:var(--danger);padding:20px;text-align:center;">⚠ marked 库未加载，请检查网络连接后刷新页面</div>';
+  try { return marked.parse(text); }
+  catch(e) { return '<div style="color:var(--danger);">渲染错误：' + e.message + '</div>'; }
+}
+
+function getNotesInFolder(folder) {
+  if (folder === "builtin") {
+    return BUILTIN_NOTES.filter(n => !isHidden(n.id)).map(n => ({ ...n, isBuiltin: true }));
+  }
+  let notes = [];
+  if (folder === "user") notes = userNotes.filter(n => !n.id.startsWith("diary-"));
+  else if (folder === "diary") notes = userNotes.filter(n => n.id.startsWith("diary-"));
+  return notes.reverse().map(n => ({ ...n, isBuiltin: false }));
+}
+
+function getNote(id) {
+  const builtin = BUILTIN_NOTES.find(n => n.id === id);
+  if (builtin) return { ...builtin, isBuiltin: true };
+  const user = userNotes.find(n => n.id === id);
+  if (user) return { ...user, isBuiltin: false };
+  return null;
+}
+
+// ============================================================
+// 渲染：侧边栏
+// ============================================================
+function render() {
+  renderBreadcrumb();
+  if (!currentFolder) {
+    renderFolderList();
+  } else {
+    renderNoteList();
+  }
+  renderContent();
+}
+
+function renderBreadcrumb() {
+  const el = document.getElementById("breadcrumb");
+  if (!currentFolder) {
+    el.innerHTML = "";
+    return;
+  }
+  const names = { builtin: "内置笔记", user: "我的笔记", diary: "📔 日记" };
+  el.innerHTML = `<a onclick="goHome()">📓 笔记</a><span class="sep">›</span><span>${names[currentFolder] || currentFolder}</span>`;
+}
+
+function renderFolderList() {
+  const el = document.getElementById("sidebarContent");
+  const builtinCount = BUILTIN_NOTES.filter(n => !isHidden(n.id)).length;
+  const userCount = userNotes.filter(n => !n.id.startsWith("diary-")).length;
+  const diaryCount = userNotes.filter(n => n.id.startsWith("diary-")).length;
+  el.innerHTML = `
+    <div class="folder-list">
+      <div class="folder-item" onclick="openFolder('builtin')">
+        <div class="folder-icon">📘</div>
+        <div class="folder-info">
+          <div class="folder-name">内置笔记</div>
+          <div class="folder-count">${builtinCount} 篇笔记</div>
+        </div>
+      </div>
+      <div class="folder-item" onclick="openFolder('user')">
+        <div class="folder-icon">📝</div>
+        <div class="folder-info">
+          <div class="folder-name">我的笔记</div>
+          <div class="folder-count">${userCount} 篇笔记</div>
+        </div>
+      </div>
+      <div class="folder-item" onclick="openFolder('diary')">
+        <div class="folder-icon">📔</div>
+        <div class="folder-info">
+          <div class="folder-name">日记</div>
+          <div class="folder-count">${diaryCount} 篇日记</div>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById("searchBox").placeholder = "搜索全部笔记...";
+}
+
+function openFolder(folder) {
+  currentFolder = folder;
+  currentNoteId = null;
+  document.getElementById("searchBox").value = "";
+  render();
+}
+
+function goHome() {
+  currentFolder = null;
+  currentNoteId = null;
+  document.getElementById("searchBox").value = "";
+  render();
+}
+
+function renderNoteList() {
+  const el = document.getElementById("sidebarContent");
+  const search = document.getElementById("searchBox").value.toLowerCase().trim();
+
+  let notes;
+  if (search) {
+    notes = [
+      ...getNotesInFolder("builtin"),
+      ...getNotesInFolder("user"),
+      ...getNotesInFolder("diary"),
+    ].filter(n =>
+      n.title.toLowerCase().includes(search) ||
+      (n.content && n.content.toLowerCase().includes(search))
+    );
+  } else {
+    notes = getNotesInFolder(currentFolder);
+  }
+
+  // 排序：置顶排前
+  notes.sort((a, b) => {
+    const aP = isPinned(a.id), bP = isPinned(b.id);
+    if ((aP && bP) || (!aP && !bP)) return 0;
+    return aP ? -1 : 1;
+  });
+
+  const isUserFolder = currentFolder === "user";
+  const isDiaryFolder = currentFolder === "diary";
+
+  let html = `<div class="back-btn" onclick="goHome()">‹ 返回文件夹</div>`;
+  html += `<div class="note-list">`;
+
+  if (notes.length === 0) {
+    if (currentFolder === "builtin" && !search) {
+      const totalHidden = BUILTIN_NOTES.length;
+      html += `<div class="empty-msg">所有 ${totalHidden} 篇内置笔记已隐藏<br><br><button class="btn btn-primary" onclick="restoreAllBuiltin()">恢复全部</button></div>`;
+    } else {
+      html += `<div class="empty-msg">${search ? "没有找到匹配的笔记" : "还没有笔记"}</div>`;
+    }
+  } else {
+    notes.forEach(n => {
+      const active = n.id === currentNoteId ? "active" : "";
+      const pinIcon = isPinned(n.id) ? `<span class="pin-icon">★</span>` : "";
+      html += `
+        <div class="note-item ${active}" onclick="selectNote('${n.id}')">
+          ${pinIcon}
+          <div class="note-body">
+            <div class="title">${n.title}</div>
+            <div class="meta">
+              <span class="tag ${n.isBuiltin ? 'tag-builtin' : n.id.startsWith('diary-') ? 'tag-diary' : 'tag-user'}">${n.isBuiltin ? '内置' : n.id.startsWith('diary-') ? '📔日记' : '我的'}</span>
+              ${isPinned(n.id) ? `<span style="color:var(--gold);font-size:11px;">置顶</span>` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  html += `</div>`;
+
+  if (isUserFolder && !search) {
+    html += `
+      <div class="new-note-area">
+        <button class="btn-new-note" onclick="newNote()">+ 新建笔记</button>
+      </div>
+    `;
+  }
+  if (isDiaryFolder && !search) {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yStr = yesterday.toISOString().slice(0, 10);
+    html += `
+      <div class="new-note-area">
+        <button class="btn-new-note" onclick="newDiary()" style="border-color:var(--gold);color:var(--gold);">✏️ 写日记</button>
+      </div>
+      <div class="new-note-area" style="margin-top:6px;display:flex;gap:6px;">
+        <input type="date" id="diaryDatePicker" value="${yStr}" style="flex:1;padding:6px 8px;border:1px solid var(--gold);border-radius:6px;background:var(--bg2);color:var(--fg);font-size:13px;">
+        <button class="btn-new-note" onclick="supplementDiaryByDate(document.getElementById('diaryDatePicker').value)" style="border-color:var(--gold);color:var(--gold);white-space:nowrap;">📝 补日记</button>
+      </div>
+    `;
+  }
+
+  el.innerHTML = html;
+  document.getElementById("searchBox").placeholder = "搜索全部笔记...";
+}
+
+// ============================================================
+// 渲染：内容区
+// ============================================================
+function renderContent() {
+  const area = document.getElementById("contentArea");
+  const titleEl = document.getElementById("noteTitle");
+  const actions = document.getElementById("toolbarActions");
+
+  if (!currentNoteId) {
+    if (currentFolder === "builtin") {
+      titleEl.textContent = "内置笔记";
+      area.innerHTML = `<div class="empty-msg" style="margin-top:80px;font-size:18px;">📘 内置笔记<br><span style="font-size:14px;color:var(--text-dim);">共 ${BUILTIN_NOTES.length} 篇，从左侧选择一篇</span></div>`;
+    } else if (currentFolder === "user") {
+      titleEl.textContent = "我的笔记";
+      area.innerHTML = `<div class="empty-msg" style="margin-top:80px;font-size:18px;">📝 我的笔记<br><span style="font-size:14px;color:var(--text-dim);">${userNotes.filter(n => !n.id.startsWith("diary-")).length === 0 ? "还没有笔记，点左下角 + 新建笔记" : `${userNotes.filter(n => !n.id.startsWith("diary-")).length} 篇笔记，从左侧选择一篇`}</span></div>`;
+    } else if (currentFolder === "diary") {
+      titleEl.textContent = "📔 日记";
+      area.innerHTML = `<div class="empty-msg" style="margin-top:80px;font-size:18px;">📔 日记<br><span style="font-size:14px;color:var(--text-dim);">${userNotes.filter(n => n.id.startsWith("diary-")).length === 0 ? "还没有日记，点左下角 ✏️ 写日记" : `${userNotes.filter(n => n.id.startsWith("diary-")).length} 篇日记，从左侧选择一篇`}</span></div>`;
+    } else {
+      titleEl.textContent = "选择一个笔记";
+      area.innerHTML = `<div class="empty-msg" style="margin-top:80px;font-size:18px;">📖 选择一个文件夹<br><span style="font-size:14px;color:var(--text-dim);">从左侧进入 内置笔记、我的笔记 或 日记</span></div>`;
+    }
+    actions.innerHTML = "";
+    area.classList.remove("hide");
+    editor.classList.remove("show");
+    return;
+  }
+
+  const note = getNote(currentNoteId);
+  if (!note) {
+    titleEl.textContent = "笔记不存在";
+    area.innerHTML = "";
+    actions.innerHTML = "";
+    return;
+  }
+
+  titleEl.textContent = note.title;
+  area.innerHTML = safeRender(resolveImages(note.content));
+
+  let btns = "";
+
+  const pinLabel = isPinned(note.id) ? "★ 已置顶" : "☆ 置顶";
+  const pinActive = isPinned(note.id) ? "active" : "";
+  btns += `<button class="btn btn-pin ${pinActive}" onclick="togglePin('${note.id}')">${pinLabel}</button>`;
+
+  btns += `<button class="btn btn-danger" onclick="deleteNote('${note.id}')">🗑 删除</button>`;
+  btns += `<button class="btn btn-edit" onclick="editNote('${note.id}')">✏️ 编辑</button>`;
+  btns += `<button class="btn btn-edit" onclick="copyContent()">📋 复制</button>`;
+
+  actions.innerHTML = btns;
+
+  area.classList.remove("hide");
+  editor.classList.remove("show");
+
+  // 高亮代码
+  area.querySelectorAll("pre code").forEach(block => {
+    block.innerHTML = block.innerHTML.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  });
+}
+
+// ============================================================
+// 交互
+// ============================================================
+function selectNote(id) {
+  currentNoteId = id;
+  isEditing = false;
+  render();
+}
+
+function copyContent() {
+  const note = getNote(currentNoteId);
+  if (!note) return;
+  navigator.clipboard.writeText(resolveImages(note.content)).then(() => showToast("已复制到剪贴板"));
+}
+
+function newNote() {
+  const id = "user-" + Date.now();
+  userNotes.push({
+    id: id, title: "新建笔记", category: "", content: "# 我的新笔记\n\n在这里写内容..."
+  });
+  saveUserNotes();
+  currentNoteId = id;
+  isEditing = true;
+  render();
+  enterEditMode(id);
+}
+
+function getDateStrFromDate(d) {
+  const w = ['日','一','二','三','四','五','六'];
+  return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 星期${w[d.getDay()]}`;
+}
+function getDateStr() {
+  return getDateStrFromDate(new Date());
+}
+
+function getTimeStr() {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+
+function newDiary() {
+  const id = "diary-" + Date.now();
+  const dateStr = getDateStr();
+  const timeStr = getTimeStr();
+  const title = `📔 ${dateStr} 日记`;
+  const content = `# 📔 ${dateStr} 日记\n\n**时间**: ${timeStr}\n**天气**: ☀️ \n**心情**: 😊 \n\n---\n\n## 今日记录\n\n\n## 今日收获\n\n\n## 明日计划\n\n`;
+  userNotes.push({ id, title, category: "diary", content });
+  saveUserNotes();
+  currentNoteId = id;
+  currentFolder = "diary";
+  isEditing = true;
+  render();
+  enterEditMode(id);
+  showToast('已创建日记，开始记录吧 ✍️');
+}
+
+function supplementDiaryByDate(dateVal) {
+  if (!dateVal) return;
+  const parts = dateVal.split('-');
+  const d = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+  const dateStr = getDateStrFromDate(d);
+  const existing = userNotes.find(n => n.id.startsWith('diary-') && n.title.includes(dateStr));
+  currentFolder = "diary";
+  if (existing) {
+    editNote(existing.id);
+    showToast('已打开该日期的日记 📖');
+  } else {
+    const id = "diary-" + Date.now();
+    const title = `📔 ${dateStr} 日记`;
+    const content = `# 📔 ${dateStr} 日记\n\n---\n\n## 记录\n\n\n`;
+    userNotes.push({ id, title, category: "diary", content });
+    saveUserNotes();
+    currentNoteId = id;
+    isEditing = true;
+    render();
+    enterEditMode(id);
+    showToast('已创建该日期的日记 📝');
+  }
+}
+
+function editNote(id) {
+  const note = getNote(id);
+  if (!note) return;
+  if (note.isBuiltin) {
+    const copy = {
+      id: "user-" + Date.now(),
+      title: note.title + " (副本)",
+      category: note.category || "",
+      content: note.content
+    };
+    userNotes.push(copy);
+    saveUserNotes();
+    currentNoteId = copy.id;
+    currentFolder = "user";
+    showToast("已复制为我的笔记");
+  }
+  isEditing = true;
+  enterEditMode(currentNoteId);
+}
+
+function enterEditMode(id) {
+  const note = getNote(id);
+  if (!note) return;
+  document.getElementById("contentArea").classList.add("hide");
+  editor.classList.add("show");
+  document.getElementById("editorTitle").value = note.title;
+  document.getElementById("editorBody").value = note.content;
+  document.getElementById("noteTitle").textContent = "编辑：" + note.title;
+  document.getElementById("toolbarActions").innerHTML = "";
+  updateLivePreview();
+}
+
+function insertTableQA() {
+    const cols = parseInt(prompt('几列？', '2'));
+    if (!cols || cols < 1) return;
+    const headers = [];
+    for (let i = 0; i < cols; i++) {
+        const name = prompt(`第 ${i + 1} 列名称`, i === 0 ? '问题' : i === 1 ? '解决' : `列${i + 1}`);
+        if (name === null) return;
+        headers.push(name || '');
+    }
+    const rows = parseInt(prompt('几行？', '3'));
+    if (!rows || rows < 1) return;
+
+    const textarea = document.getElementById('editorBody');
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const h = '| ' + headers.join(' | ') + ' |\n';
+    const sep = '| ' + headers.map(() => '---').join(' | ') + ' |\n';
+    let body = h + sep;
+    for (let i = 0; i < rows; i++) {
+        body += '| ' + headers.map(() => ' ').join(' | ') + ' |\n';
+    }
+    const before = textarea.value.substring(0, start);
+    const after = textarea.value.substring(end);
+    textarea.value = before + body + after;
+    textarea.selectionStart = textarea.selectionEnd = start + h.length + sep.length;
+    textarea.focus();
+    updateLivePreview();
+}
+
+function insertImage() {
+    document.getElementById('imageUpload').click();
+}
+
+function compressImage(file, maxWidth, maxHeight, quality) {
+    return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = function() {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+                height = Math.round(height * maxWidth / width);
+                width = maxWidth;
+            }
+            if (height > maxHeight) {
+                width = Math.round(width * maxHeight / height);
+                height = maxHeight;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            try {
+                const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                resolve(dataUrl);
+            } catch(e) {
+                reject(new Error('图片压缩失败：' + e.message));
+            }
+        };
+        img.onerror = function() {
+            reject(new Error('图片加载失败，文件可能已损坏'));
+        };
+        img.src = URL.createObjectURL(file);
+    });
+}
+
+async function handleImageUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    showToast('正在压缩图片…');
+    try {
+        const dataUrl = await compressImage(file, 1920, 1920, 0.7);
+        const imgId = 'img_' + Date.now();
+        imageStore[imgId] = dataUrl;
+        saveImageStore();
+
+        const textarea = document.getElementById('editorBody');
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        const before = textarea.value.substring(0, start);
+        const after = textarea.value.substring(end);
+        const name = file.name.replace(/\.[^.]+$/, '');
+        const imageMd = `![${name}](@img:${imgId})`;
+        textarea.value = before + imageMd + after;
+        textarea.selectionStart = textarea.selectionEnd = start + imageMd.length;
+        textarea.focus();
+        updateLivePreview();
+
+        const origKB = Math.round(file.size / 1024);
+        const newKB = Math.round(dataUrl.length * 3 / 4 / 1024);
+        showToast(`已添加图片（压缩前 ${origKB}KB → ${newKB}KB）`);
+    } catch(e) {
+        showToast('图片处理失败：' + e.message);
+    }
+    event.target.value = '';
+}
+
+function openLightbox(src) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('show');
+}
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('show');
+    document.getElementById('lightboxImg').src = '';
+}
+
+function saveEdit() {
+  const note = userNotes.find(n => n.id === currentNoteId);
+  if (!note) return;
+  note.title = document.getElementById("editorTitle").value.trim() || "无标题";
+  note.content = document.getElementById("editorBody").value;
+  saveUserNotes();
+  isEditing = false;
+  editor.classList.remove("show");
+  document.getElementById("contentArea").classList.remove("hide");
+  render();
+  showToast("已保存");
+}
+
+function cancelEdit() {
+  isEditing = false;
+  editor.classList.remove("show");
+  document.getElementById("contentArea").classList.remove("hide");
+  if (currentNoteId && (currentNoteId.startsWith("user-") || currentNoteId.startsWith("diary-"))) {
+    const exists = userNotes.find(n => n.id === currentNoteId);
+    if (exists) { render(); return; }
+  }
+  currentNoteId = null;
+  render();
+}
+
+function updateLivePreview() {
+    const content = document.getElementById('editorBody').value;
+    document.getElementById('livePreview').innerHTML = content ? safeRender(resolveImages(content)) : '<span style="color:var(--text-dim);">右侧预览区域…</span>';
+}
+
+function togglePreview() {
+    document.getElementById('livePreview').classList.toggle('hide');
+}
+
+function deleteNote(id) {
+  const note = getNote(id);
+  if (!note) return;
+  if (note.isBuiltin) {
+    if (!confirm("隐藏这篇内置笔记？可在空状态中恢复")) return;
+    hiddenIds.push(id);
+    saveHiddenIds();
+    if (currentNoteId === id) currentNoteId = null;
+    render();
+    showToast("已隐藏");
+    return;
+  }
+  if (!confirm("确定删除这篇笔记吗？")) return;
+  const imgIds = (note.content.match(/@img:(\w+)/g) || []).map(r => r.replace('@img:', ''));
+  imgIds.forEach(k => delete imageStore[k]);
+  if (imgIds.length) saveImageStore();
+  userNotes = userNotes.filter(n => n.id !== id);
+  saveUserNotes();
+  if (currentNoteId === id) currentNoteId = null;
+  render();
+  showToast("已删除");
+}
+
+// ============================================================
+// Toast
+// ============================================================
+function showToast(msg) {
+  let toast = document.getElementById("toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "toast";
+    toast.style.cssText = `position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--accent);color:#000;padding:10px 24px;border-radius:8px;font-size:14px;z-index:999;opacity:0;transition:opacity 0.3s;pointer-events:none;`;
+    document.body.appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.style.opacity = "1";
+  setTimeout(() => { toast.style.opacity = "0"; }, 2000);
+}
+
+// ============================================================
+// 初始化
+// ============================================================
+loadUserNotes();
+loadPinnedIds();
+loadHiddenIds();
+loadImageStore();
+render();
+
+// 双击图片放大（内容区 + 预览区）
+document.addEventListener('dblclick', function(e) {
+    const img = e.target.closest('#contentArea img, #livePreview img');
+    if (img) openLightbox(img.src);
+});
+// ESC 关闭放大
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeLightbox();
+});
+</script>
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="">
+</div>
+
+</body>
+</html>
